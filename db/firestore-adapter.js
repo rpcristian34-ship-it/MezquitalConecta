@@ -80,28 +80,34 @@
 
       try {
         if (rawImage && typeof rawImage === "string" && rawImage.indexOf("data:") === 0) {
-          if (!storage || typeof storage.ref !== "function") {
-            throw new Error("Firebase Storage no está disponible en la página.");
-          }
-          var storageRef = storage.ref().child("productos/" + productId + ".jpg");
-          try {
-            var snapshot = await storageRef.putString(rawImage, "data_url");
-            finalImageUrl = await snapshot.ref.getDownloadURL();
-          } catch (bucketErr) {
-            var altBucket = "";
-            if (cfg.storageBucket && cfg.storageBucket.indexOf(".appspot.com") !== -1) {
-              altBucket = "gs://" + cfg.storageBucket.replace(".appspot.com", ".firebasestorage.app");
-            } else if (cfg.storageBucket && cfg.storageBucket.indexOf(".firebasestorage.app") !== -1) {
-              altBucket = "gs://" + cfg.storageBucket.replace(".firebasestorage.app", ".appspot.com");
+          if (storage && typeof storage.ref === "function") {
+            try {
+              var storageRef = storage.ref().child("productos/" + productId + ".jpg");
+              var snapshot = await storageRef.putString(rawImage, "data_url");
+              finalImageUrl = await snapshot.ref.getDownloadURL();
+            } catch (bucketErr) {
+              var altBucket = "";
+              if (cfg.storageBucket && cfg.storageBucket.indexOf(".appspot.com") !== -1) {
+                altBucket = "gs://" + cfg.storageBucket.replace(".appspot.com", ".firebasestorage.app");
+              } else if (cfg.storageBucket && cfg.storageBucket.indexOf(".firebasestorage.app") !== -1) {
+                altBucket = "gs://" + cfg.storageBucket.replace(".firebasestorage.app", ".appspot.com");
+              }
+              if (altBucket && typeof window.firebase.storage === "function") {
+                try {
+                  var altStorage = window.firebase.storage(window.firebase.app(), altBucket);
+                  var altRef = altStorage.ref().child("productos/" + productId + ".jpg");
+                  var altSnap = await altRef.putString(rawImage, "data_url");
+                  finalImageUrl = await altSnap.ref.getDownloadURL();
+                } catch (altErr) {
+                  // Respaldo: conservar data URL comprimida si Storage no está habilitado o devuelve error
+                  finalImageUrl = rawImage;
+                }
+              } else {
+                finalImageUrl = rawImage;
+              }
             }
-            if (altBucket && typeof window.firebase.storage === "function") {
-              var altStorage = window.firebase.storage(window.firebase.app(), altBucket);
-              var altRef = altStorage.ref().child("productos/" + productId + ".jpg");
-              var altSnap = await altRef.putString(rawImage, "data_url");
-              finalImageUrl = await altSnap.ref.getDownloadURL();
-            } else {
-              throw bucketErr;
-            }
+          } else {
+            finalImageUrl = rawImage;
           }
         }
 
@@ -121,7 +127,7 @@
         });
 
         await firestore.collection("productos").doc(String(productId)).set(productToSave, { merge: true });
-        console.log("¡Producto sincronizado con éxito en la nube!", productId);
+        console.log("¡Producto sincronizado con éxito en Firestore!", productId);
 
         try {
           localStorage.removeItem("pending_product_" + productId);
@@ -129,7 +135,7 @@
 
         return true;
       } catch (error) {
-        console.error("Error al guardar el producto en Firestore/Storage, guardando localmente:", error);
+        console.error("Error al guardar el producto en Firestore, guardando localmente:", error);
         try {
           localStorage.setItem("pending_product_" + productId, JSON.stringify(product));
         } catch (e) {}
