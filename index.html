@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEZQUITALCONECTA | Red Comunitaria Agrícola, Artesanal y Trueque 2.0</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1f4e2b" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(2px); }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 min-h-screen flex flex-col">
+  <!-- Encabezado principal -->
+  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center font-bold text-lg border border-emerald-400">
+          MC
+        </div>
+        <div>
+          <h1 id="app-title" class="font-bold text-lg leading-tight tracking-wide">MEZQUITALCONECTA</h1>
+          <p id="app-subtitle" class="text-xs text-emerald-200">Catálogo Agrícola, Artesanal y Trueque 2.0 • SIGPE 27-AS4698</p>
+        </div>
+      </div>
+
+      <!-- Buscador -->
+      <div class="flex-1 min-w-[200px] max-w-md flex items-center bg-emerald-950/70 rounded-lg px-2 py-1 border border-emerald-700">
+        <input id="search-input" type="text" placeholder="Buscar productos, trueque o comunidad..."
+               class="bg-transparent text-sm text-white placeholder-emerald-300/70 w-full px-2 py-1 focus:outline-none" />
+        <button id="btn-voice-search" type="button" title="Buscar por voz"
+                class="p-1.5 text-emerald-200 hover:text-white rounded transition">🎤</button>
+      </div>
+
+      <!-- Controles de idioma y sesión -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <select id="lang-select" aria-label="Idioma"
+                class="bg-emerald-800 text-white text-xs font-medium rounded-lg px-2.5 py-2 border border-emerald-600 focus:outline-none">
+          <option value="es">Español</option>
+          <option value="hnu">Hñähñu</option>
+          <option value="nan">Nañu</option>
+          <option value="nah">Náhuatl</option>
+        </select>
+
+        <button id="btn-chats" type="button"
+                class="bg-emerald-800 hover:bg-emerald-700 text-xs font-semibold px-3 py-2 rounded-lg border border-emerald-600 transition">
+          Chats <span id="chat-count" class="ml-1 bg-emerald-950 px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button id="btn-publicar" type="button"
+                class="bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold px-3 py-2 rounded-lg shadow transition">
+          + Publicar
+        </button>
+
+        <button id="btn-perfil" type="button"
+                class="bg-white text-emerald-950 hover:bg-emerald-100 text-xs font-bold px-3 py-2 rounded-lg shadow transition">
+          Iniciar sesión
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de filtros y modo de venta -->
+    <div class="bg-emerald-950/90 border-t border-emerald-800">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-emerald-300 font-medium">Modalidad:</span>
+          <button type="button" data-mode="todos" class="mode-btn bg-emerald-600 text-white px-2.5 py-1 rounded-md font-semibold">Todos</button>
+          <button type="button" data-mode="menudeo" class="mode-btn bg-emerald-900 hover:bg-emerald-800 text-emerald-100 px-2.5 py-1 rounded-md">Menudeo</button>
+          <button type="button" data-mode="mayoreo" class="mode-btn bg-emerald-900 hover:bg-emerald-800 text-emerald-100 px-2.5 py-1 rounded-md">Mayoreo</button>
+          <button type="button" data-mode="trueque" class="mode-btn bg-emerald-900 hover:bg-emerald-800 text-emerald-100 px-2.5 py-1 rounded-md">Trueque 2.0</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-calc-trueque" type="button"
+                  class="bg-emerald-800 hover:bg-emerald-700 text-emerald-100 px-3 py-1 rounded-md font-medium border border-emerald-700 transition">
+            ⚖️ Calculadora Trueque 2.0
+          </button>
+          <button id="btn-tts" type="button"
+                  class="bg-emerald-800 hover:bg-emerald-700 text-emerald-100 px-3 py-1 rounded-md font-medium border border-emerald-700 transition">
+            🔊 Leer catálogo
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <div id="session-banner" class="mb-5 bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-2">
+      <span>Estás navegando sin sesión iniciada. Inicia sesión o crea tu perfil para publicar ofertas y registrar trueques.</span>
+      <button id="btn-banner-login" type="button" class="text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 px-3 py-1.5 rounded-lg">
+        Configurar perfil / Sesión
+      </button>
+    </div>
+
+    <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-stone-200 shadow-sm">
+      <p class="text-stone-600 font-medium">No hay publicaciones registradas todavía.</p>
+      <p class="text-xs text-stone-400 mt-1">Usa el botón "+ Publicar" para agregar un producto agrícola, artesanal o propuesta de trueque.</p>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-stone-900 text-stone-300 text-xs py-4 px-4 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>MezquitalConecta • Valle del Mezquital, Hidalgo</span>
+      <span>PWA + Trueque 2.0 + Firebase Cloud Firestore</span>
+    </div>
+  </footer>
+
+  <!-- Modal de Perfil y Sesión -->
+  <div id="modal-perfil" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200 sticky top-0 bg-white z-10">
+        <h2 class="font-bold text-base text-stone-900">Perfil y Control de Sesión</h2>
+        <button id="close-modal-perfil" type="button" class="text-stone-500 hover:text-stone-800 text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="active-session-box" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p id="perfil-nombre-display" class="font-bold text-emerald-950 text-base"></p>
+              <p id="perfil-correo-display" class="text-xs text-emerald-800"></p>
+              <p id="perfil-ubicacion-display" class="text-xs text-emerald-700 mt-0.5"></p>
+            </div>
+            <span class="text-[11px] font-semibold bg-emerald-200 text-emerald-950 px-2 py-0.5 rounded-full">Sesión activa</span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-emerald-800">Finalizar la sesión actual en este equipo:</span>
+            <button id="btn-cerrar-sesion" type="button"
+                    class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow transition">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+
+        <form id="form-perfil" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Nombre completo o productor</label>
+            <input id="input-perfil-nombre" type="text" required placeholder="Ej. Nombre del productor"
+                   class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Correo electrónico</label>
+            <input id="input-perfil-correo" type="email" required placeholder="correo@ejemplo.com"
+                   class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Comunidad / Municipio (Hidalgo)</label>
+            <input id="input-perfil-ubicacion" type="text" required placeholder="Ej. Progreso de Obregón, Hgo."
+                   class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" />
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="submit"
+                    class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+              Guardar e iniciar sesión
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-3 border-t border-stone-200">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-stone-500 mb-2">Historial de Negociaciones Cerradas</h3>
+          <div id="historial-negociaciones" class="space-y-2 text-xs text-stone-600">
+            <p class="text-stone-400 italic">Sin negociaciones registradas todavía.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Publicar -->
+  <div id="modal-publicar" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200">
+        <h2 class="font-bold text-base text-stone-900">Nueva Publicación</h2>
+        <button id="close-modal-publicar" type="button" class="text-stone-500 hover:text-stone-800 text-xl leading-none">&times;</button>
+      </div>
+      <form id="form-publicar" class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Producto o servicio</label>
+          <input id="pub-titulo" type="text" required placeholder="Ej. Miel de mezquite"
+                 class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Precio ($ MXN)</label>
+            <input id="pub-precio" type="number" min="1" required placeholder="100"
+                   class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Unidad</label>
+            <input id="pub-unidad" type="text" required placeholder="Litro / Docena / Kg"
+                   class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Modalidad</label>
+          <select id="pub-modalidad" class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm">
+            <option value="menudeo">Menudeo</option>
+            <option value="mayoreo">Mayoreo</option>
+            <option value="trueque">Trueque 2.0</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Propuesta de trueque / Detalles</label>
+          <input id="pub-trueque" type="text" placeholder="Ej. Intercambio por insumos agrícolas"
+                 class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-lg">
+            Publicar oferta
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Calculadora Trueque 2.0 -->
+  <div id="modal-trueque" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200">
+        <h2 class="font-bold text-base text-stone-900">Calculadora de Equivalencia Trueque 2.0</h2>
+        <button id="close-modal-trueque" type="button" class="text-stone-500 hover:text-stone-800 text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Valor de referencia del artículo A ($ MXN)</label>
+          <input id="calc-valor-a" type="number" min="0" step="0.01" value="100"
+                 class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Precio unitario del artículo B de intercambio ($ MXN)</label>
+          <input id="calc-precio-b" type="number" min="0.01" step="0.01" value="25"
+                 class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+        </div>
+        <button id="btn-calcular-eq" type="button"
+                class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-lg">
+          Calcular equivalencia
+        </button>
+        <div id="resultado-trueque" class="rounded-xl bg-stone-100 p-3 text-sm font-semibold text-stone-800">
+          Equivalencia: 4.00 unidades del artículo B
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tarjeta QR -->
+  <div id="modal-qr" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-stone-200 text-center">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200">
+        <h2 class="font-bold text-base text-stone-900">Tarjeta QR de Publicación</h2>
+        <button id="close-modal-qr" type="button" class="text-stone-500 hover:text-stone-800 text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 flex flex-col items-center gap-3">
+        <div id="qr-container" class="p-3 bg-white border border-stone-200 rounded-xl"></div>
+        <p id="qr-caption" class="text-xs text-stone-600 font-medium"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
