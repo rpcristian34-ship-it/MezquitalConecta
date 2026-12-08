@@ -1,0 +1,4 @@
+Notas del paquete v5
+===================
+Estado: Generado y listo.
+Logotipo: imagenes/logo_xd.JPG (correspondiente a la última imagen enviada).
