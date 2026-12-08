@@ -1,5 +1,14 @@
-const CACHE_NAME = "mezquitalconecta-v8-clean";
-const ASSETS = ["./", "./index.html", "./app.js", "./manifest.json"];
+const CACHE_NAME = "mezquitalconecta-v9-complete";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./app.js",
+  "./manifest.json",
+  "./assets/logo-mezquital.png",
+  "./assets/slide-mezquital-1.jpg",
+  "./assets/slide-mezquital-2.jpg",
+  "./assets/slide-mezquital-3.jpg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

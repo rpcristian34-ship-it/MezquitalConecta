@@ -1,10 +1,16 @@
 {
-  "name": "MezquitalConecta",
-  "short_name": "MezquitalConecta",
+  "name": "Mezquital Conecta",
+  "short_name": "Mezquital Conecta",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f5f4",
-  "theme_color": "#1f4e2b",
-  "description": "Red Comunitaria Agrícola, Artesanal y Trueque 2.0 - SIGPE 27-AS4698",
-  "icons": []
+  "background_color": "#eef5ec",
+  "theme_color": "#164e31",
+  "description": "Del campo a tu comunidad • Valle del Mezquital, Hidalgo (SIGPE 27-AS4698)",
+  "icons": [
+    {
+      "src": "assets/logo-mezquital.png",
+      "sizes": "240x240",
+      "type": "image/png"
+    }
+  ]
 }
