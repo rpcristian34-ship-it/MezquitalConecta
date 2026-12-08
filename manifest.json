@@ -2,15 +2,18 @@
   "name": "MEZQUITALCONECTA - Red Familiar Agrícola y Artesanal",
   "short_name": "MezquitalConecta",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#143D24",
   "theme_color": "#143D24",
-  "description": "Plataforma PWA familiar y comunitaria para agricultores y artesanos del Valle del Mezquital, Hidalgo.",
+  "description": "Catálogo PWA comunitario del Valle del Mezquital, Hidalgo: productos del campo, artesanías, Trueque 2.0 y fichas QR.",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23143D24'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%23F59E0B'/%3E%3Ctext x='256' y='290' font-family='Arial,sans-serif' font-size='150' font-weight='bold' fill='%23143D24' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }

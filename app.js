@@ -1,4 +1,8 @@
-// MEZQUITALCONECTA v6 - Traducción completa de toda la página y tarjetas (incluidos títulos, descripciones, unidades y disponibilidad)
+// MEZQUITALCONECTA v7 - Universal (Móviles y Escritorio), 100% Multilingüe, Sin Datos de Prueba, URL/QR Únicos y Sincronización Firestore
+
+// Si pegas aquí tu firebaseConfig real antes de subir a GitHub, TODOS los teléfonos y computadoras se conectarán automáticamente sin pedir configuración manual:
+const DEFAULT_FIREBASE_CONFIG = null;
+
 const i18n = {
   es: {
     offlineTag: "Sin Conexión (Caché Activa)",
@@ -11,6 +15,10 @@ const i18n = {
     publishBtn: "Publicar",
     voiceShort: "Voz",
     profileShort: "Perfil",
+    navAccount: "Mi Cuenta",
+    navRegister: "Registrarse",
+    cloudBtnLocal: "Nube Local",
+    cloudBtnActive: "Nube Activa",
     hero1Badge: "NATURALEZA Y COSECHA FAMILIAR",
     hero1Title: "Del Campo y la Naturaleza Directo a tu Hogar",
     hero1Desc: "Conecta de manera directa y segura con agricultores y familias productoras del Valle del Mezquital, sin intermediarios.",
@@ -24,18 +32,8 @@ const i18n = {
     hero3Title: "Intercambio Justo con Voz, Mapa y Lectura Familiar",
     hero3Desc: "Habla para buscar o chatear, escucha mensajes en voz alta, calcula equivalencias de trueque y comparte ubicación en Google Maps.",
     hero3Cta: "Calcular Trueque 2.0",
-    galleryTitle: "Postal Natural y Comunitaria del Valle",
-    gallerySub: "Recorre escenas naturales y de trabajo local.",
-    gal1Title: "Tierra Fértil y Cosecha",
-    gal1Desc: "Hortalizas y productos de temporada",
-    gal2Title: "Horizontes del Valle",
-    gal2Desc: "Entorno natural y comunidades locales",
-    gal3Title: "Follaje y Vida Verde",
-    gal3Desc: "Respeto por los recursos naturales",
-    gal4Title: "Granos y Trueque 2.0",
-    gal4Desc: "Intercambio directo de insumos",
     seasonTitle: "Temporada y Cosecha Regional",
-    seasonDesc: "Noviembre: Nopal verdura, maíz criollo, miel de mezquite, ayates de ixtle y textiles bordados.",
+    seasonDesc: "Diciembre: Nopal verdura, maíz criollo, miel de mezquite, ayates de ixtle y textiles bordados.",
     barterCalcTitle: "Calculadora de Trueque 2.0",
     barterCalcDesc: "Equivalencias claras entre cosechas, artesanías e insumos agrícolas.",
     openBtn: "Abrir",
@@ -46,16 +44,27 @@ const i18n = {
     catCraft: "Artesanías y Textiles",
     catSupplies: "Insumos y Herramientas",
     filterBarter: "Solo con Trueque 2.0",
+    emptyCatalogTitle: "Aún no hay productos publicados en esta categoría",
+    emptyCatalogDesc: "Pulsa «Publicar» para agregar el primer producto real de tu comunidad.",
     waTitle: "Chats Comunitarios",
     waSubtitle: "Acuerdos directos, voz y ubicación",
     waSearchPlaceholder: "Buscar conversación o producto...",
     backCatalog: "Catálogo",
+    selectChatTitle: "Selecciona un chat",
+    selectChatSub: "Punto de encuentro y producto",
     shareMapBtn: "Mapa",
     closeDealBtn: "Trato",
     chatInputPlaceholder: "Escribe o dicta por voz tu mensaje...",
     chatActionBtn: "Chat",
     barterTag: "Trueque",
     barterBadge: "Trueque 2.0",
+    saleModeLabel: "Modalidad:",
+    saleTypeLabel: "Venta:",
+    kiloPriceTag: "Precio por kilo:",
+    wholesaleTag: "Mayoreo:",
+    saleRetail: "Menudeo",
+    saleWholesale: "Mayoreo",
+    saleBoth: "Mayoreo y Menudeo",
     pubModalTitle: "Publicar Producto o Artesanía",
     pubCatLabel: "Categoría",
     pubFreshLabel: "Disponibilidad y Frescura",
@@ -63,52 +72,103 @@ const i18n = {
     freshWeek: "Disponible esta semana",
     freshOrder: "Bajo pedido artesanal (3 días)",
     pubNameLabel: "Nombre del Producto",
+    pubNamePh: "Ej. Nopal verdura limpio o Camino de mesa bordado",
     pubDescLabel: "Descripción (con dictado por voz)",
-    pubPriceLabel: "Precio Ref. ($)",
-    pubQtyLabel: "Cantidad",
-    pubUnitLabel: "Unidad",
+    pubDescPh: "Detalles de calidad, cosecha o tejido...",
+    pubPricingHeader: "Modalidad, Presentación y Precios",
+    pubSaleModeLabel: "Modalidad de Venta",
+    pubUnitLabel: "Tipo de Venta / Presentación",
+    pubPriceLabel: "Precio Unitario ($)",
+    pubKiloPriceLabel: "Precio por Kilo ($/kg)",
+    pubQtyLabel: "Cantidad Disponible",
+    pubWholesalePriceLabel: "Precio Mayoreo Ref. ($)",
+    pubWholesaleMinLabel: "Mínimo para Mayoreo",
+    pubWholesaleMinPh: "Ej. 10 kg",
     pubLocLabel: "Comunidad / Punto Público de Encuentro",
+    pubLocPh: "Ej. Progreso de Obregón, Hidalgo",
     pubBarterLabel: "Acepto Trueque 2.0 (Intercambio directo)",
-    pubImgLabel: "Fotografía del Producto",
+    pubBarterPh: "¿Qué buscas a cambio?",
+    pubImgLabel: "Fotografía del Producto (Obligatoria)",
+    pubImgReady: "Fotografía optimizada y lista.",
     pubSubmitBtn: "Publicar en el Catálogo Comunitario",
     profModalTitle: "Perfil Comunitario y Cuenta",
+    profDataLabel: "Datos del perfil y fotografía:",
+    profSaveBtn: "Guardar Cambios",
+    profDealsTitle: "Historial de Negociaciones Cerradas",
+    profNoDeals: "Aún no tienes tratos registrados.",
+    profLogoutBtn: "Cerrar Sesión",
+    profLogoutConfirm: "¿Estás seguro de que deseas cerrar sesión en este dispositivo?",
+    profLoggedOutAlert: "Has cerrado sesión correctamente.",
+    profNotLoggedTitle: "Sesión no iniciada",
+    profNotLoggedDesc: "Registra tu cuenta con un correo único para publicar productos, chatear y guardar tu historial.",
+    profOpenRegBtn: "Registrarme / Iniciar Cuenta",
     barterModalTitle: "Calculadora de Trueque 2.0",
     barterModalDesc: "Calcula una equivalencia justa sin usar dinero según el valor de referencia en tianguis regionales del Valle del Mezquital.",
     barterOfferLabel: "Producto que ofreces:",
     barterSeekLabel: "Insumo o producto que buscas recibir:",
     barterResultLabel: "Equivalencia Sugerida:",
+    calcOptNopal: "Nopal limpio ($25 / kg)",
+    calcOptMiel: "Miel de mezquite ($130 / litro)",
+    calcOptMaiz: "Maíz criollo ($18 / kg)",
+    calcOptBordado: "Camino de mesa bordado ($480 / pza)",
+    calcOptAbono: "Saco de abono orgánico ($50 / saco)",
+    calcOptHilo: "Madeja de hilo algodón ($45 / pza)",
+    calcOptFrijol: "Frijol bayo ($32 / kg)",
+    calcOptAyate: "Ayate de ixtle ($220 / pza)",
     qrModalTitle: "Ficha QR para Tianguis",
-    qrModalDesc: "Escanea en el punto de venta o tianguis para consultar los datos del producto.",
+    qrModalDesc: "Escanea en el punto de venta o tianguis para abrir directamente este producto.",
+    qrUniqueUrlLabel: "Enlace único del producto:",
+    copyLinkBtn: "Copiar Enlace Único",
+    copiedLinkAlert: "Enlace único copiado al portapapeles.",
+    sharedProductBadge: "Producto compartido mediante enlace directo / QR",
+    closeSharedBannerBtn: "Ver todo el catálogo",
     revModalTitle: "Comentarios y Calificación",
     revFormLabel: "Califica este producto y el trato del productor o comprador:",
+    revCommentPh: "Escribe tu comentario...",
     revSubmitBtn: "Publicar Reseña",
-    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos" },
+    revEmpty: "Aún no hay comentarios registrados para este producto.",
+    regModalTitle: "Registro Obligatorio y Acuerdos Legales",
+    regModalIntro: "Para publicar productos o enviar mensajes en el chat es obligatorio registrar tu cuenta con un correo electrónico único y aceptar los acuerdos legales.",
+    regNameLabel: "Nombre Completo",
+    regEmailLabel: "Correo Electrónico (Único, sin repetir)",
+    regCommLabel: "Comunidad o Municipio en el Valle del Mezquital",
+    regTermsBoxTitle: "Acuerdos Legales Comunitarios:",
+    regTerm1: "Declaro que la información, precios, cantidades y fotografías que publique son verídicos y lícitos.",
+    regTerm2: "Me comprometo a mantener un trato respetuoso y acordar entregas en lugares públicos seguros.",
+    regTerm3: "Acepto la moderación automática por lenguaje ofensivo: 1ª falta = advertencia; reincidencia = bloqueo de 3 días.",
+    regAcceptPrefix: "Acepto los acuerdos legales y los",
+    regTermsLink: "Usos y Términos de Condiciones",
+    regSubmitBtn: "Registrar Cuenta y Aceptar Acuerdos",
+    termsModalTitle: "Usos y Términos de Condiciones",
+    termsP1: "1. Registro Obligatorio y Correo Único: Cada cuenta debe registrarse con un correo electrónico válido sin duplicarse en el sistema.",
+    termsP2: "2. Uso Comunitario Responsable: Enlace directo para productos del campo, artesanías, insumos y Trueque 2.0 en el Valle del Mezquital, Hidalgo.",
+    termsP3: "3. Moderación de Lenguaje: 1ª falta = advertencia; reincidencia = bloqueo temporal de 3 días; tercera falta = expulsión de la cuenta.",
+    termsP4: "4. Acuerdos Presenciales: Los acuerdos de compra o trueque se coordinan directamente entre las partes en puntos públicos seguros.",
+    understoodBtn: "Entendido",
+    cloudModalTitle: "Sincronización en la Nube (Todos los Dispositivos)",
+    cloudModalDesc: "Pega aquí tu configuración gratuita de Firebase (Cloud Firestore) o fíjala en DEFAULT_FIREBASE_CONFIG dentro de app.js para que todos los teléfonos y computadoras sincronicen el catálogo, fotos, QR y correos registrados.",
+    cloudInputLabel: "Objeto firebaseConfig (JSON o bloque JS):",
+    cloudLocalOnlyBtn: "Usar solo este dispositivo",
+    cloudSaveBtn: "Conectar y Sincronizar",
+    alertInvalidEmail: "Ingresa un correo electrónico válido (ejemplo: usuario@dominio.com).",
+    alertDuplicateEmail: "Este correo electrónico ya está registrado en el sistema. Usa otro correo distinto.",
+    alertCompleteReg: "Completa tu nombre, correo único válido, comunidad y acepta los acuerdos legales.",
+    alertRegSuccess: "¡Cuenta registrada correctamente! Tu sesión permanecerá guardada en este dispositivo.",
+    alertImgRequired: "Es obligatorio adjuntar una fotografía del producto para publicarlo.",
+    alertPublishedOk: "¡Publicación registrada en el catálogo!",
+    alertDealSaved: "Trato guardado en el historial de tu cuenta.",
+    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos", Manojos: "Manojos" },
+    unitKilos: "Kilos",
+    unitPiezas: "Piezas",
+    unitDocenas: "Docenas",
+    unitCubetas: "Cubetas",
+    unitLitros: "Litros",
+    unitSacos: "Sacos",
+    unitManojos: "Manojos",
     freshnessMap: {
       "Cosechado Hoy": "Cosechado Hoy",
       "Disponible esta semana": "Disponible esta semana",
       "Bajo pedido artesanal (3 días)": "Bajo pedido artesanal (3 días)"
-    },
-    seedProducts: {
-      p1: {
-        title: "Nopal Verdura Tierno Limpio",
-        desc: "Cortado al amanecer en parcelas familiares del Valle del Mezquital. Sin espinas y listo para consumo diario.",
-        barterNeed: "Abono orgánico o semilla de cilantro"
-      },
-      p2: {
-        title: "Camino de Mesa Bordado Mühö",
-        desc: "Elaborado a mano con bordado tradicional de la región y acabados cuidados por familias artesanas.",
-        barterNeed: "Madejas de hilo de algodón o manta cruda"
-      },
-      p3: {
-        title: "Miel Pura de Flor de Mezquite",
-        desc: "Cosecha natural sin aditivos de apiarios familiares. Ideal para consumo en el hogar.",
-        barterNeed: ""
-      },
-      p4: {
-        title: "Ayate de Ixtle Tejido Fino",
-        desc: "Fibra natural de maguey tallada y tejida a mano. Resistente para carga agrícola o uso cotidiano.",
-        barterNeed: "Maíz criollo desgranado o frijol"
-      }
     }
   },
   oto: {
@@ -122,6 +182,10 @@ const i18n = {
     publishBtn: "Udi",
     voiceShort: "Hñä",
     profileShort: "Perfil",
+    navAccount: "Mä Cuenta",
+    navRegister: "Udi thuhu",
+    cloudBtnLocal: "Nube Local",
+    cloudBtnActive: "Nube Activa",
     hero1Badge: "RÄ 'MUI NE RÄ BOHAI",
     hero1Title: "Dega bohai ne rä 'mui asta rä nguu",
     hero1Desc: "Nthe̱wi ko yä 'bëfi ne yä familia dega B'atha rä Mezquital.",
@@ -135,18 +199,8 @@ const i18n = {
     hero3Title: "Üni xänho ko hñä, mapa ne ñäni",
     hero3Desc: "Ñä ko rä hñä, oye yä män'a, pädi rä üni ne udi rä mapa.",
     hero3Cta: "Pädi rä Üni 2.0",
-    galleryTitle: "Yä foto dega bohai ne rä 'mui",
-    gallerySub: "Hyandi yä foto dega bohai ne hnini.",
-    gal1Title: "Bohai ne rä 'mui",
-    gal1Desc: "Nt'ot'e dega pa ya",
-    gal2Title: "Rä b'atha dega Mezquital",
-    gal2Desc: "Yä hnini ne rä 'mui",
-    gal3Title: "Yä ximhai ne rä 'mui",
-    gal3Desc: "Su yä 'mui dega hnini",
-    gal4Title: "Detha ne Üni 2.0",
-    gal4Desc: "Üni directo dega bohai",
     seasonTitle: "¿Te di hoki rä pa ya?",
-    seasonDesc: "Noviembre: Nopal, detha, m'ëfi, ayate ne bordado.",
+    seasonDesc: "Diciembre: Nopal, detha, m'ëfi, ayate ne bordado.",
     barterCalcTitle: "Pädi rä Üni (Trueque 2.0)",
     barterCalcDesc: "Pädi te gi üni ko ma'ra yä nt'ot'e dega bohai.",
     openBtn: "Xoki",
@@ -157,16 +211,27 @@ const i18n = {
     catCraft: "Yä 'Bëfi yä 'Ye̱",
     catSupplies: "Yä Herramienta",
     filterBarter: "Ho̱nse̱ ko Üni",
+    emptyCatalogTitle: "Hinto nt'ot'e ha nuna categoría",
+    emptyCatalogDesc: "Udi rä m'u̱i nt'ot'e ko «Udi».",
     waTitle: "Yä Chat dega Nthe̱wi",
     waSubtitle: "Ñä directo, hñä ne mapa",
     waSearchPlaceholder: "Honi chat o nt'ot'e...",
     backCatalog: "Nt'ot'e",
+    selectChatTitle: "Huahni n'a rä chat",
+    selectChatSub: "Hnini ne nt'ot'e",
     shareMapBtn: "Mapa",
     closeDealBtn: "Hñäki",
     chatInputPlaceholder: "Udi o ñä ko rä hñä...",
     chatActionBtn: "Chat",
     barterTag: "Üni",
     barterBadge: "Üni 2.0",
+    saleModeLabel: "Hanja di pa:",
+    saleTypeLabel: "Medida:",
+    kiloPriceTag: "Bojä por kilo:",
+    wholesaleTag: "Mayoreo:",
+    saleRetail: "Menudeo",
+    saleWholesale: "Mayoreo",
+    saleBoth: "Mayoreo ne Menudeo",
     pubModalTitle: "Udi Nt'ot'e o 'Bëfi yä 'Ye̱",
     pubCatLabel: "Clase nt'ot'e",
     pubFreshLabel: "Hoki rä pa ya",
@@ -174,52 +239,103 @@ const i18n = {
     freshWeek: "Hoki nuna semana",
     freshOrder: "Hoki 3 pa",
     pubNameLabel: "Thuhu nt'ot'e",
+    pubNamePh: "Thuhu rä nt'ot'e...",
     pubDescLabel: "Udi te di 'bu̱ (ko hñä)",
-    pubPriceLabel: "Bojä ($)",
-    pubQtyLabel: "Cuanto",
+    pubDescPh: "Udi hanja 'bu̱ rä nt'ot'e...",
+    pubPricingHeader: "Hanja di pa ne Bojä",
+    pubSaleModeLabel: "Hanja di pa",
     pubUnitLabel: "Medida",
+    pubPriceLabel: "Bojä ($)",
+    pubKiloPriceLabel: "Bojä por Kilo ($/kg)",
+    pubQtyLabel: "Cuanto",
+    pubWholesalePriceLabel: "Bojä Mayoreo ($)",
+    pubWholesaleMinLabel: "Mínimo Mayoreo",
+    pubWholesaleMinPh: "10 kg",
     pubLocLabel: "Hnini habu̱ gi nthe̱wi",
+    pubLocPh: "Progreso de Obregón, Hidalgo",
     pubBarterLabel: "Di üni ko Üni 2.0",
-    pubImgLabel: "Foto nt'ot'e",
+    pubBarterPh: "¿Te gi ne gi hä?",
+    pubImgLabel: "Foto nt'ot'e (Obligatoria)",
+    pubImgReady: "Foto lista pa gi udi.",
     pubSubmitBtn: "Udi ha rä Nt'ot'e",
     profModalTitle: "Perfil ne Cuenta",
+    profDataLabel: "Datos dega perfil ne foto:",
+    profSaveBtn: "K'uati",
+    profDealsTitle: "Yä Trato xä Hñäki",
+    profNoDeals: "Hinto trato ya.",
+    profLogoutBtn: "Poni Cuenta (Cerrar Sesión)",
+    profLogoutConfirm: "¿Gi ne gi poni dega mä cuenta ha nuna teléfono?",
+    profLoggedOutAlert: "Xä poni dega cuenta.",
+    profNotLoggedTitle: "Hinto sesión abierta",
+    profNotLoggedDesc: "Udi ri thuhu ne ri correo pa gi udi nt'ot'e ne gi ñä ha chat.",
+    profOpenRegBtn: "Udi Cuenta",
     barterModalTitle: "Pädi rä Üni (Trueque 2.0)",
     barterModalDesc: "Pädi cuanto gi üni ko ma'ra nt'ot'e dega hnini.",
     barterOfferLabel: "Nt'ot'e gi udi:",
     barterSeekLabel: "Nt'ot'e gi ne gi hä:",
     barterResultLabel: "Cuanto di üni:",
+    calcOptNopal: "Nopal ($25 / kg)",
+    calcOptMiel: "M'ëfi ($130 / litro)",
+    calcOptMaiz: "Detha ($18 / kg)",
+    calcOptBordado: "Bordado ($480 / pza)",
+    calcOptAbono: "Abono ($50 / saco)",
+    calcOptHilo: "Hilo ($45 / pza)",
+    calcOptFrijol: "Jü ($32 / kg)",
+    calcOptAyate: "Ayate ($220 / pza)",
     qrModalTitle: "Código QR dega Tianguis",
-    qrModalDesc: "Escanea ha rä tianguis pa gi hyandi rä nt'ot'e.",
+    qrModalDesc: "Escanea ha rä tianguis pa gi hyandi nuna nt'ot'e.",
+    qrUniqueUrlLabel: "Enlace único dega nt'ot'e:",
+    copyLinkBtn: "Copia Enlace",
+    copiedLinkAlert: "Enlace copiado.",
+    sharedProductBadge: "Nt'ot'e compartido ko enlace / QR",
+    closeSharedBannerBtn: "Hyandi gatho",
     revModalTitle: "Yä män'a ne Estrellas",
     revFormLabel: "Udi hanja 'bu̱ rä nt'ot'e:",
+    revCommentPh: "Udi ri män'a...",
     revSubmitBtn: "Udi Reseña",
-    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos" },
+    revEmpty: "Hinto män'a ya.",
+    regModalTitle: "Udi Cuenta ne Acuerdos",
+    regModalIntro: "Pa gi udi nt'ot'e o gi ñä ha chat, udi ri thuhu ne n'a correo único.",
+    regNameLabel: "Thuhu Completo",
+    regEmailLabel: "Correo Electrónico (Sin repetir)",
+    regCommLabel: "Hnini ha rä B'atha rä Mezquital",
+    regTermsBoxTitle: "Acuerdos dega Hnini:",
+    regTerm1: "Di män'a ge rä nt'ot'e ne rä bojä xä mäkä.",
+    regTerm2: "Di ñä ko respeto ha yä chat.",
+    regTerm3: "Di pädi rä moderación dega hñä.",
+    regAcceptPrefix: "Di pädi ne di hñäki yä",
+    regTermsLink: "Usos y Términos",
+    regSubmitBtn: "Udi Cuenta",
+    termsModalTitle: "Usos y Términos",
+    termsP1: "1. Correo único por cuenta.",
+    termsP2: "2. Nt'ot'e xänho dega B'atha rä Mezquital.",
+    termsP3: "3. Respeto ha yä chat.",
+    termsP4: "4. Nthe̱wi directo habu̱ xänho.",
+    understoodBtn: "Di pädi",
+    cloudModalTitle: "Nube (Gatho yä Teléfonos)",
+    cloudModalDesc: "Udi configuración Firebase pa gatho yä teléfonos.",
+    cloudInputLabel: "firebaseConfig:",
+    cloudLocalOnlyBtn: "Ho̱nse̱ nuna teléfono",
+    cloudSaveBtn: "Conectar Nube",
+    alertInvalidEmail: "Udi n'a correo válido.",
+    alertDuplicateEmail: "Nuna correo ya 'bu̱i registrado. Huahni ma'na correo.",
+    alertCompleteReg: "Udi gatho yä datos ne correo único.",
+    alertRegSuccess: "¡Cuenta registrada!",
+    alertImgRequired: "Udi n'a foto dega nt'ot'e.",
+    alertPublishedOk: "¡Nt'ot'e publicado!",
+    alertDealSaved: "Trato guardado.",
+    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos", Manojos: "Manojos" },
+    unitKilos: "Kilos",
+    unitPiezas: "Piezas",
+    unitDocenas: "Docenas",
+    unitCubetas: "Cubetas",
+    unitLitros: "Litros",
+    unitSacos: "Sacos",
+    unitManojos: "Manojos",
     freshnessMap: {
       "Cosechado Hoy": "Hoki ya",
       "Disponible esta semana": "Hoki nuna semana",
       "Bajo pedido artesanal (3 días)": "Hoki 3 pa"
-    },
-    seedProducts: {
-      p1: {
-        title: "Nopal Dega Bohai Ya",
-        desc: "Hoki dega bohai rä B'atha rä Mezquital, xänho pa rä nguu.",
-        barterNeed: "Abono orgánico o detha"
-      },
-      p2: {
-        title: "Bordado Mühö dega 'Ye̱",
-        desc: "'Bëfi dega familia ko bordado dega hnini.",
-        barterNeed: "Hilo algodón o manta"
-      },
-      p3: {
-        title: "M'ëfi Dega Mezquite",
-        desc: "M'ëfi natural dega bohai, xänho pa rä familia.",
-        barterNeed: ""
-      },
-      p4: {
-        title: "Ayate Dega Ixtle",
-        desc: "Ixtle 'bëfi ko 'ye̱, resistente pa 'bëfi dega bohai.",
-        barterNeed: "Detha o frijol"
-      }
     }
   },
   nanu: {
@@ -233,6 +349,10 @@ const i18n = {
     publishBtn: "Udi",
     voiceShort: "Voz",
     profileShort: "Perfil",
+    navAccount: "Mä Cuenta",
+    navRegister: "Registrarse",
+    cloudBtnLocal: "Nube Local",
+    cloudBtnActive: "Nube Activa",
     hero1Badge: "RÄ 'MUI NE RÄ BOHAI",
     hero1Title: "Dega bohai asta rä nguu dega familia",
     hero1Desc: "Nthe̱wi ko yä 'bëfi dega Valle del Mezquital sin intermediarios.",
@@ -246,18 +366,8 @@ const i18n = {
     hero3Title: "Üni justo ko voz ne mapa",
     hero3Desc: "Ñä ko voz, oye män'a, pädi üni ne udi Google Maps.",
     hero3Cta: "Calculadora Üni 2.0",
-    galleryTitle: "Yä foto dega bohai ne 'mui",
-    gallerySub: "Hyandi yä foto dega bohai.",
-    gal1Title: "Bohai ne Cosecha",
-    gal1Desc: "Nt'ot'e dega temporada",
-    gal2Title: "Horizontes dega Valle",
-    gal2Desc: "Rä 'mui ne yä hnini",
-    gal3Title: "Follaje ne Vida",
-    gal3Desc: "Respeto rä 'mui",
-    gal4Title: "Granos ne Üni 2.0",
-    gal4Desc: "Intercambio de insumos",
     seasonTitle: "Cosecha dega temporada",
-    seasonDesc: "Noviembre: Nopal, maíz criollo, miel, ixtle ne bordado.",
+    seasonDesc: "Diciembre: Nopal, maíz criollo, miel, ixtle ne bordado.",
     barterCalcTitle: "Calculadora Üni 2.0",
     barterCalcDesc: "Equivalencia justa entre nt'ot'e ne insumos.",
     openBtn: "Xoki",
@@ -268,16 +378,27 @@ const i18n = {
     catCraft: "Yä 'Bëfi yä 'Ye̱",
     catSupplies: "Insumos",
     filterBarter: "Solo Üni 2.0",
+    emptyCatalogTitle: "Hinto nt'ot'e ha nuna categoría",
+    emptyCatalogDesc: "Udi nt'ot'e ko «Udi».",
     waTitle: "Chats Comunitarios",
     waSubtitle: "Acuerdo directo, voz ne mapa",
     waSearchPlaceholder: "Honi chat o nt'ot'e...",
     backCatalog: "Nt'ot'e",
+    selectChatTitle: "Huahni chat",
+    selectChatSub: "Hnini ne nt'ot'e",
     shareMapBtn: "Mapa",
     closeDealBtn: "Trato",
     chatInputPlaceholder: "Escribe o dicta ko voz...",
     chatActionBtn: "Chat",
     barterTag: "Üni",
     barterBadge: "Üni 2.0",
+    saleModeLabel: "Modalidad:",
+    saleTypeLabel: "Venta:",
+    kiloPriceTag: "Precio por kilo:",
+    wholesaleTag: "Mayoreo:",
+    saleRetail: "Menudeo",
+    saleWholesale: "Mayoreo",
+    saleBoth: "Mayoreo ne Menudeo",
     pubModalTitle: "Udi Nt'ot'e o 'Bëfi",
     pubCatLabel: "Categoría",
     pubFreshLabel: "Disponibilidad",
@@ -285,52 +406,103 @@ const i18n = {
     freshWeek: "Esta semana",
     freshOrder: "Bajo pedido (3 días)",
     pubNameLabel: "Nombre nt'ot'e",
+    pubNamePh: "Nombre nt'ot'e...",
     pubDescLabel: "Descripción (ko voz)",
-    pubPriceLabel: "Precio ($)",
-    pubQtyLabel: "Cantidad",
+    pubDescPh: "Detalles...",
+    pubPricingHeader: "Modalidad ne Precios",
+    pubSaleModeLabel: "Modalidad",
     pubUnitLabel: "Unidad",
+    pubPriceLabel: "Precio ($)",
+    pubKiloPriceLabel: "Precio Kilo ($/kg)",
+    pubQtyLabel: "Cantidad",
+    pubWholesalePriceLabel: "Precio Mayoreo ($)",
+    pubWholesaleMinLabel: "Mínimo Mayoreo",
+    pubWholesaleMinPh: "10 kg",
     pubLocLabel: "Comunidad / Punto",
+    pubLocPh: "Progreso de Obregón, Hidalgo",
     pubBarterLabel: "Acepto Üni 2.0",
-    pubImgLabel: "Foto nt'ot'e",
+    pubBarterPh: "¿Te gi busca?",
+    pubImgLabel: "Foto nt'ot'e (Obligatoria)",
+    pubImgReady: "Foto lista.",
     pubSubmitBtn: "Publicar ha Nt'ot'e",
     profModalTitle: "Perfil ne Cuenta",
+    profDataLabel: "Datos perfil ne foto:",
+    profSaveBtn: "Guardar",
+    profDealsTitle: "Historial Tratos",
+    profNoDeals: "Hinto tratos.",
+    profLogoutBtn: "Cerrar Sesión",
+    profLogoutConfirm: "¿Seguro gi cerrar sesión?",
+    profLoggedOutAlert: "Sesión cerrada.",
+    profNotLoggedTitle: "Sin sesión",
+    profNotLoggedDesc: "Registra cuenta ko correo único.",
+    profOpenRegBtn: "Registrar Cuenta",
     barterModalTitle: "Calculadora Üni 2.0",
     barterModalDesc: "Equivalencia justa entre productos.",
     barterOfferLabel: "Producto gi ofreces:",
     barterSeekLabel: "Insumo gi buscas:",
     barterResultLabel: "Equivalencia:",
+    calcOptNopal: "Nopal ($25 / kg)",
+    calcOptMiel: "Miel ($130 / litro)",
+    calcOptMaiz: "Maíz ($18 / kg)",
+    calcOptBordado: "Bordado ($480 / pza)",
+    calcOptAbono: "Abono ($50 / saco)",
+    calcOptHilo: "Hilo ($45 / pza)",
+    calcOptFrijol: "Frijol ($32 / kg)",
+    calcOptAyate: "Ayate ($220 / pza)",
     qrModalTitle: "Código QR Tianguis",
     qrModalDesc: "Escanea pa hyandi datos.",
+    qrUniqueUrlLabel: "Enlace único:",
+    copyLinkBtn: "Copiar Enlace",
+    copiedLinkAlert: "Enlace copiado.",
+    sharedProductBadge: "Producto compartido ko enlace / QR",
+    closeSharedBannerBtn: "Ver todo",
     revModalTitle: "Comentarios ne Estrellas",
     revFormLabel: "Califica este producto:",
+    revCommentPh: "Comentario...",
     revSubmitBtn: "Publicar Reseña",
-    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos" },
+    revEmpty: "Hinto comentarios.",
+    regModalTitle: "Registro Obligatorio",
+    regModalIntro: "Registra cuenta ko correo único.",
+    regNameLabel: "Nombre Completo",
+    regEmailLabel: "Correo Electrónico (Sin repetir)",
+    regCommLabel: "Comunidad",
+    regTermsBoxTitle: "Acuerdos:",
+    regTerm1: "Datos verídicos.",
+    regTerm2: "Respeto ha chat.",
+    regTerm3: "Moderación automática.",
+    regAcceptPrefix: "Acepto",
+    regTermsLink: "Usos y Términos",
+    regSubmitBtn: "Registrar Cuenta",
+    termsModalTitle: "Usos y Términos",
+    termsP1: "1. Correo único.",
+    termsP2: "2. Uso comunitario.",
+    termsP3: "3. Moderación.",
+    termsP4: "4. Acuerdos seguros.",
+    understoodBtn: "Entendido",
+    cloudModalTitle: "Nube (Todos los Teléfonos)",
+    cloudModalDesc: "Pega configuración Firebase.",
+    cloudInputLabel: "firebaseConfig:",
+    cloudLocalOnlyBtn: "Solo este dispositivo",
+    cloudSaveBtn: "Conectar Nube",
+    alertInvalidEmail: "Correo inválido.",
+    alertDuplicateEmail: "Este correo ya está registrado.",
+    alertCompleteReg: "Completa todos los datos.",
+    alertRegSuccess: "¡Cuenta registrada!",
+    alertImgRequired: "Foto obligatoria.",
+    alertPublishedOk: "¡Publicado!",
+    alertDealSaved: "Trato guardado.",
+    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos", Manojos: "Manojos" },
+    unitKilos: "Kilos",
+    unitPiezas: "Piezas",
+    unitDocenas: "Docenas",
+    unitCubetas: "Cubetas",
+    unitLitros: "Litros",
+    unitSacos: "Sacos",
+    unitManojos: "Manojos",
     freshnessMap: {
       "Cosechado Hoy": "Cosechado Hoy",
       "Disponible esta semana": "Esta semana",
       "Bajo pedido artesanal (3 días)": "Bajo pedido (3 días)"
-    },
-    seedProducts: {
-      p1: {
-        title: "Nopal Verdura Bohai",
-        desc: "Cortado en bohai dega Valle del Mezquital, listo pa familia.",
-        barterNeed: "Abono orgánico o semilla"
-      },
-      p2: {
-        title: "Bordado Mühö dega Familia",
-        desc: "Hecho a mano ko bordado dega hnini.",
-        barterNeed: "Hilo algodón o manta"
-      },
-      p3: {
-        title: "Miel Pura Mezquite",
-        desc: "Miel natural dega apiarios dega hnini.",
-        barterNeed: ""
-      },
-      p4: {
-        title: "Ayate Ixtle Tejido",
-        desc: "Fibra natural dega maguey tejida a mano.",
-        barterNeed: "Maíz criollo o frijol"
-      }
     }
   },
   nah: {
@@ -344,6 +516,10 @@ const i18n = {
     publishBtn: "Tlapoua",
     voiceShort: "Tlajtolli",
     profileShort: "Tlacatl",
+    navAccount: "Nocuenta",
+    navRegister: "Ximotlacuilo",
+    cloudBtnLocal: "Mixtli Local",
+    cloudBtnActive: "Mixtli Activo",
     hero1Badge: "TLALLI HUAN TONALTIN",
     hero1Title: "Ica tlalli huan tonalli ixpan mochan",
     hero1Desc: "Ximonotza ica tlachihuani ipan Valle del Mezquital.",
@@ -357,18 +533,8 @@ const i18n = {
     hero3Title: "Patlaliztli ica tlajtolli huan mapa",
     hero3Desc: "Xitlahua ica micrófono, xicaki tlajtolli huan ximopatlali.",
     hero3Cta: "Tlapouhqui Trueque 2.0",
-    galleryTitle: "Ixtlahuatl huan tlalli ipan Valle",
-    gallerySub: "Xiquitta tlalli huan tequitiliztli.",
-    gal1Title: "Tlalli huan Tlaxcaliliztli",
-    gal1Desc: "Tlamanalli ipan tonalli",
-    gal2Title: "Ixtlahuatl ipan Valle",
-    gal2Desc: "Tlalli huan calpan",
-    gal3Title: "Xihuitl huan Tonalli",
-    gal3Desc: "Tlamachtiliztli tlalli",
-    gal4Title: "Cintli huan Trueque 2.0",
-    gal4Desc: "Patlaliztli tequitiliztli",
     seasonTitle: "Tlaxcaliliztli ipan tonalli",
-    seasonDesc: "Noviembre: Nopal, cintli, melli, ixtle huan tlahcuilolli.",
+    seasonDesc: "Diciembre: Nopal, cintli, melli, ixtle huan tlahcuilolli.",
     barterCalcTitle: "Tlapouhqui Trueque 2.0",
     barterCalcDesc: "Ximopatlali ica tlamanalli huan tequitiliztli.",
     openBtn: "Xitlapoua",
@@ -379,16 +545,27 @@ const i18n = {
     catCraft: "Tlachihualli Maitl",
     catSupplies: "Tequitiliztli",
     filterBarter: "San Trueque 2.0",
+    emptyCatalogTitle: "Ayamo onka tlamanalli nican",
+    emptyCatalogDesc: "Xitlapoua tlamanalli ica «Tlapoua».",
     waTitle: "Monotzalli Calpan",
     waSubtitle: "Monotzalli, tlajtolli huan mapa",
     waSearchPlaceholder: "Xitemoa monotzalli o tlamanalli...",
     backCatalog: "Tlamanalli",
+    selectChatTitle: "Xipejpena monotzalli",
+    selectChatSub: "Calpan huan tlamanalli",
     shareMapBtn: "Mapa",
     closeDealBtn: "Monotzalli",
     chatInputPlaceholder: "Xitlajkuilo o xitlahua...",
     chatActionBtn: "Chat",
     barterTag: "Trueque",
     barterBadge: "Trueque 2.0",
+    saleModeLabel: "Tlamantli:",
+    saleTypeLabel: "Tamachihualiztli:",
+    kiloPriceTag: "Patlaliztli kilo:",
+    wholesaleTag: "Mayoreo:",
+    saleRetail: "Menudeo",
+    saleWholesale: "Mayoreo",
+    saleBoth: "Mayoreo huan Menudeo",
     pubModalTitle: "Tlapoua Tlamanalli o Tlachihualli",
     pubCatLabel: "Tlamantli",
     pubFreshLabel: "Tlaxcaliliztli",
@@ -396,148 +573,143 @@ const i18n = {
     freshWeek: "Inin semana",
     freshOrder: "Ipan 3 tonalli",
     pubNameLabel: "Tlamanalli itoca",
+    pubNamePh: "Tlamanalli itoca...",
     pubDescLabel: "Tlajtolli (ica micrófono)",
+    pubDescPh: "Tlajtolli...",
+    pubPricingHeader: "Tamachihualiztli huan Patlaliztli",
+    pubSaleModeLabel: "Tlamantli",
+    pubUnitLabel: "Tamachihualiztli",
     pubPriceLabel: "Patlaliztli ($)",
+    pubKiloPriceLabel: "Patlaliztli Kilo ($/kg)",
     pubQtyLabel: "Cuanto",
-    pubUnitLabel: "Tlamantli",
+    pubWholesalePriceLabel: "Mayoreo ($)",
+    pubWholesaleMinLabel: "Mínimo Mayoreo",
+    pubWholesaleMinPh: "10 kg",
     pubLocLabel: "Calpan / Monotzalli",
+    pubLocPh: "Progreso de Obregón, Hidalgo",
     pubBarterLabel: "Nicnequi Trueque 2.0",
-    pubImgLabel: "Ixtlahuatl tlamanalli",
+    pubBarterPh: "¿Tlen ticnequi?",
+    pubImgLabel: "Ixtlahuatl tlamanalli (Monequi)",
+    pubImgReady: "Ixtlahuatl cuali.",
     pubSubmitBtn: "Tlapoua ipan Tlamanalli",
     profModalTitle: "Tlacatl huan Cuenta",
+    profDataLabel: "Tlacatl huan ixtlahuatl:",
+    profSaveBtn: "Xictlali",
+    profDealsTitle: "Monotzalli Tlamantli",
+    profNoDeals: "Ayamo onka.",
+    profLogoutBtn: "Xiquiza Cuenta (Cerrar Sesión)",
+    profLogoutConfirm: "¿Ticnequi tiquizaz ipan mocuenta?",
+    profLoggedOutAlert: "Otiquiz ipan mocuenta.",
+    profNotLoggedTitle: "Amo onka cuenta",
+    profNotLoggedDesc: "Ximotlacuilo ica mocorreo.",
+    profOpenRegBtn: "Ximotlacuilo",
     barterModalTitle: "Tlapouhqui Trueque 2.0",
     barterModalDesc: "Ximopatlali ica tlamanalli.",
     barterOfferLabel: "Tlamanalli tictemaca:",
     barterSeekLabel: "Tlamanalli tiquita:",
     barterResultLabel: "Patlaliztli:",
+    calcOptNopal: "Nopal ($25 / kg)",
+    calcOptMiel: "Melli ($130 / litro)",
+    calcOptMaiz: "Cintli ($18 / kg)",
+    calcOptBordado: "Tlahcuilolli ($480 / pza)",
+    calcOptAbono: "Abono ($50 / saco)",
+    calcOptHilo: "Icxotl ($45 / pza)",
+    calcOptFrijol: "Etl ($32 / kg)",
+    calcOptAyate: "Ayate ($220 / pza)",
     qrModalTitle: "Código QR Tianguis",
     qrModalDesc: "Xiquitta ipan tianguis.",
+    qrUniqueUrlLabel: "Enlace único:",
+    copyLinkBtn: "Xiccopiar Enlace",
+    copiedLinkAlert: "Enlace copiado.",
+    sharedProductBadge: "Tlamanalli ica enlace / QR",
+    closeSharedBannerBtn: "Xiquitta nochi",
     revModalTitle: "Tlajtolli huan Citlalimeh",
     revFormLabel: "Xiquitta inin tlamanalli:",
+    revCommentPh: "Xitlajkuilo...",
     revSubmitBtn: "Tlapoua Tlajtolli",
-    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos" },
+    revEmpty: "Ayamo onka tlajtolli.",
+    regModalTitle: "Ximotlacuilo",
+    regModalIntro: "Ximotlacuilo ica mocorreo único.",
+    regNameLabel: "Motoca",
+    regEmailLabel: "Correo Electrónico",
+    regCommLabel: "Calpan",
+    regTermsBoxTitle: "Tlanahuatilli:",
+    regTerm1: "Melahuac tlajtolli.",
+    regTerm2: "Tlamachtiliztli ipan monotzalli.",
+    regTerm3: "Moderación.",
+    regAcceptPrefix: "Nicnequi",
+    regTermsLink: "Usos y Términos",
+    regSubmitBtn: "Ximotlacuilo",
+    termsModalTitle: "Usos y Términos",
+    termsP1: "1. Correo único.",
+    termsP2: "2. Tequitiliztli calpan.",
+    termsP3: "3. Moderación.",
+    termsP4: "4. Monotzalli cuali.",
+    understoodBtn: "Nicmati",
+    cloudModalTitle: "Mixtli (Nochi Teléfonos)",
+    cloudModalDesc: "Xictlali Firebase.",
+    cloudInputLabel: "firebaseConfig:",
+    cloudLocalOnlyBtn: "San nican",
+    cloudSaveBtn: "Conectar Mixtli",
+    alertInvalidEmail: "Correo amo cuali.",
+    alertDuplicateEmail: "Inin correo ya onka. Xictlali ocse.",
+    alertCompleteReg: "Xictlali nochi.",
+    alertRegSuccess: "¡Cuenta registrada!",
+    alertImgRequired: "Monequi ixtlahuatl.",
+    alertPublishedOk: "¡Tlapoualli!",
+    alertDealSaved: "Monotzalli tlatlalilli.",
+    units: { Kilos: "Kilos", Piezas: "Piezas", Litros: "Litros", Docenas: "Docenas", Cubetas: "Cubetas", Sacos: "Sacos", Manojos: "Manojos" },
+    unitKilos: "Kilos",
+    unitPiezas: "Piezas",
+    unitDocenas: "Docenas",
+    unitCubetas: "Cubetas",
+    unitLitros: "Litros",
+    unitSacos: "Sacos",
+    unitManojos: "Manojos",
     freshnessMap: {
       "Cosechado Hoy": "Axcan tlaxcalilli",
       "Disponible esta semana": "Inin semana",
       "Bajo pedido artesanal (3 días)": "Ipan 3 tonalli"
-    },
-    seedProducts: {
-      p1: {
-        title: "Nopal Ipan Tlalli",
-        desc: "Tlaxcalilli ipan Valle del Mezquital, qualli ica mochan.",
-        barterNeed: "Abono orgánico o semilla"
-      },
-      p2: {
-        title: "Tlahcuilolli Mühö Maitl",
-        desc: "Chihualoni ica maitl huan tlahcuilolli de calpan.",
-        barterNeed: "Hilo algodón o manta"
-      },
-      p3: {
-        title: "Melli Mezquite",
-        desc: "Melli qualli ipan calpan tlachihuani.",
-        barterNeed: ""
-      },
-      p4: {
-        title: "Ayate Ixtle",
-        desc: "Ixtle chihualoni ica maitl, chikahuak.",
-        barterNeed: "Cintli o etl"
-      }
     }
   }
 };
 
-let currentLang = localStorage.getItem("mc_lang_v6") || "es";
+let currentLang = localStorage.getItem("mc_lang_v7") || "es";
 let currentCategory = "todos";
 let heroIndex = 0;
 let baseFontSize = 16;
-let activeChatProductId = "p1";
+let activeChatProductId = null;
 let activeReviewProductId = null;
 let uploadedBase64 = "";
+let currentQrShareUrl = "";
+let highlightedProductId = null;
 
-const defaultProducts = [
-  {
-    id: "p1",
-    category: "campo",
-    title: "Nopal Verdura Tierno Limpio",
-    desc: "Cortado al amanecer en parcelas familiares del Valle del Mezquital. Sin espinas y listo para consumo diario.",
-    price: 25,
-    qty: 40,
-    unit: "Kilos",
-    freshness: "Cosechado Hoy",
-    seller: "Don Anselmo Pérez",
-    sellerVerified: true,
-    community: "Progreso de Obregón, Hgo.",
-    barter: true,
-    barterNeed: "Abono orgánico o semilla de cilantro",
-    reports: 0,
-    suspended: false,
-    image: "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=600&q=80",
-    reviews: [
-      { user: "María Luisa G.", stars: 5, text: "Muy tierno y puntual en la entrega." }
-    ]
-  },
-  {
-    id: "p2",
-    category: "artesanias",
-    title: "Camino de Mesa Bordado Mühö",
-    desc: "Elaborado a mano con bordado tradicional de la región y acabados cuidados por familias artesanas.",
-    price: 480,
-    qty: 5,
-    unit: "Piezas",
-    freshness: "Bajo pedido artesanal (3 días)",
-    seller: "Sra. Remedios Domínguez",
-    sellerVerified: true,
-    community: "Ixmiquilpan, Hgo.",
-    barter: true,
-    barterNeed: "Madejas de hilo de algodón o manta cruda",
-    reports: 0,
-    suspended: false,
-    image: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=600&q=80",
-    reviews: [
-      { user: "Carlos H.", stars: 5, text: "Trabajo artesanal muy cuidado y limpio." }
-    ]
-  },
-  {
-    id: "p3",
-    category: "campo",
-    title: "Miel Pura de Flor de Mezquite",
-    desc: "Cosecha natural sin aditivos de apiarios familiares. Ideal para consumo en el hogar.",
-    price: 130,
-    qty: 18,
-    unit: "Litros",
-    freshness: "Disponible esta semana",
-    seller: "Familia Hernández",
-    sellerVerified: true,
-    community: "Actopan, Hgo.",
-    barter: false,
-    barterNeed: "",
-    reports: 0,
-    suspended: false,
-    image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80",
-    reviews: []
-  },
-  {
-    id: "p4",
-    category: "insumos",
-    title: "Ayate de Ixtle Tejido Fino",
-    desc: "Fibra natural de maguey tallada y tejida a mano. Resistente para carga agrícola o uso cotidiano.",
-    price: 220,
-    qty: 12,
-    unit: "Piezas",
-    freshness: "Disponible esta semana",
-    seller: "Don Julián Chavarría",
-    sellerVerified: true,
-    community: "Cardonal, Hgo.",
-    barter: true,
-    barterNeed: "Maíz criollo desgranado o frijol",
-    reports: 0,
-    suspended: false,
-    image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=600&q=80",
-    reviews: []
-  }
-];
+// Arranca sin productos falsos de prueba: solo productos reales creados y sincronizados
+let products = JSON.parse(localStorage.getItem("mc_products_v7")) || [];
+let registeredEmails = JSON.parse(localStorage.getItem("mc_emails_v7")) || [];
 
-let products = JSON.parse(localStorage.getItem("mc_products_v6")) || defaultProducts;
+function t(key) {
+  const dict = i18n[currentLang] || i18n.es;
+  return dict[key] !== undefined ? dict[key] : (i18n.es[key] || key);
+}
+
+function normalizeEmail(email) {
+  return (email || "").trim().toLowerCase();
+}
+
+function isValidEmailFormat(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalizeEmail(email));
+}
+
+function buildProductUniqueUrl(productId) {
+  const baseUrl = window.location.origin + window.location.pathname;
+  return `${baseUrl}?producto=${encodeURIComponent(productId)}`;
+}
+
+function generateUniqueProductId() {
+  const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+  return `MC-${Date.now()}-${rand}`;
+}
 
 const BANNED_STEMS = [
   "pendej", "idiot", "imbecil", "estupid", "mierd", "cabron", "put",
@@ -558,18 +730,11 @@ function normalizeObfuscatedText(text) {
     "0": "o", "1": "i", "!": "i", "|": "i", "3": "e", "4": "a", "@": "a",
     "5": "s", "$": "s", "7": "t", "+": "t", "8": "b", "9": "g"
   };
-  const base = (text || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
+  const base = (text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   let mapped = "";
-  for (const ch of base) {
-    mapped += leetMap[ch] || ch;
-  }
-
-  const lettersOnly = mapped.replace(/[^a-z0-9]+/g, " ").replace(/([a-z])\1+/g, "$1");
-  const compactNoSpaces = mapped.replace(/[^a-z0-9]/g, "").replace(/([a-z])\1+/g, "$1");
+  for (const ch of base) mapped += leetMap[ch] || ch;
+  const lettersOnly = mapped.replace(/[^a-z0-9]+/g, " ").replace(/([a-z])+/g, "$1");
+  const compactNoSpaces = mapped.replace(/[^a-z0-9]/g, "").replace(/([a-z])+/g, "$1");
   return { spaced: lettersOnly, compact: compactNoSpaces };
 }
 
@@ -577,27 +742,22 @@ function hasBadWords(text) {
   const { spaced, compact } = normalizeObfuscatedText(text);
   const words = spaced.split(/\s+/).filter(Boolean);
   return BANNED_STEMS.some(stem => {
-    const cleanStem = stem.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/([a-z])\1+/g, "$1");
-    const hitWord = words.some(w => w.startsWith(cleanStem));
-    const hitCompact = compact.includes(cleanStem);
-    return hitWord || hitCompact;
+    const cleanStem = stem.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/([a-z])+/g, "$1");
+    return words.some(w => w.startsWith(cleanStem)) || compact.includes(cleanStem);
   });
 }
 
 function showModerationDialog({ badge, title, heading, description, detailHtml }) {
-  if (typeof openModal !== "function") return;
   const badgeEl = document.getElementById("modLevelBadge");
   const titleEl = document.getElementById("modModalTitle");
   const headingEl = document.getElementById("modHeading");
   const descEl = document.getElementById("modDescription");
   const detailEl = document.getElementById("modDetailBox");
-
   if (badgeEl) badgeEl.textContent = badge;
   if (titleEl) titleEl.textContent = title;
   if (headingEl) headingEl.textContent = heading;
   if (descEl) descEl.textContent = description;
   if (detailEl) detailEl.innerHTML = detailHtml;
-
   openModal("moderationAlertModal");
 }
 
@@ -608,89 +768,79 @@ function saveModerationState() {
 function isUserBlockedFor3Days() {
   if (moderationState && moderationState.isAdmin) return false;
   if (moderationState && moderationState.expelled) {
-    const now = Date.now();
-    if (!window.__mcLastBlockAlert || (now - window.__mcLastBlockAlert) > 2500) {
-      window.__mcLastBlockAlert = now;
-      showModerationDialog({
-        badge: "Cuenta Expulsada",
-        title: "Acceso Denegado • Cuenta Expulsada",
-        heading: "Tu cuenta ha sido expulsada de MEZQUITALCONECTA",
-        description: "Reincidiste en el envío de lenguaje ofensivo tras la advertencia y la sanción de 3 días. No puedes chatear, publicar ni realizar acciones en la aplicación.",
-        detailHtml: "<div>• <strong>Estado:</strong> Expulsión activa por incumplimiento de los Usos y Términos.</div><div>• <strong>Soporte / Admin:</strong> Ingresa la clave <code>monty555</code> en el chat si eres administrador en pruebas.</div>"
-      });
-    }
+    showModerationDialog({
+      badge: "Expulsado",
+      title: "Acceso Denegado",
+      heading: "Cuenta expulsada",
+      description: "Reincidencia en lenguaje ofensivo.",
+      detailHtml: ""
+    });
     return true;
   }
-
   const now = Date.now();
   if (moderationState.blockedUntil && now < moderationState.blockedUntil) {
-    const remainingMs = moderationState.blockedUntil - now;
-    const remainingHours = Math.ceil(remainingMs / (1000 * 60 * 60));
-    const remainingDays = Math.max(1, Math.ceil(remainingMs / (1000 * 60 * 60 * 24)));
-    if (!window.__mcLastBlockAlert || (now - window.__mcLastBlockAlert) > 2500) {
-      window.__mcLastBlockAlert = now;
-      showModerationDialog({
-        badge: "Bloqueo de 3 Días Activo",
-        title: "Restricción Temporal • 3 Días",
-        heading: "Tienes un bloqueo activo de 3 días en la app",
-        description: "Por reincidir con malas palabras o variantes ofensivas, no puedes chatear ni hacer nada en la aplicación durante este periodo.",
-        detailHtml: `<div>• <strong>Tiempo restante:</strong> ~${remainingDays} día(s) (${remainingHours} horas).</div><div>• <strong>Regla:</strong> Si vuelves a enviar insultos durante o después de este bloqueo, tu cuenta será <strong>expulsada</strong>.</div>`
-      });
-    }
+    const remainingHours = Math.ceil((moderationState.blockedUntil - now) / (1000 * 60 * 60));
+    showModerationDialog({
+      badge: "Bloqueo 3 Días",
+      title: "Restricción Temporal",
+      heading: "Bloqueo activo de 3 días",
+      description: "No puedes publicar ni chatear temporalmente.",
+      detailHtml: `<div>• ~${remainingHours} h</div>`
+    });
     return true;
   }
   return false;
 }
 
-function registerBadWordInfraction(rawText) {
+function registerBadWordInfraction() {
   if (moderationState && moderationState.isAdmin) return false;
-
   const now = Date.now();
-  const wasAlreadyIn3DayBlock = Boolean(moderationState.blockedUntil && now < moderationState.blockedUntil);
+  const wasBlocked = Boolean(moderationState.blockedUntil && now < moderationState.blockedUntil);
   moderationState.infractions = (moderationState.infractions || 0) + 1;
-
-  if (wasAlreadyIn3DayBlock || moderationState.infractions >= 3) {
+  if (wasBlocked || moderationState.infractions >= 3) {
     moderationState.expelled = true;
     moderationState.blockedUntil = now + (3 * 24 * 60 * 60 * 1000);
     saveModerationState();
-    showModerationDialog({
-      badge: "Expulsión Inmediata",
-      title: "Cuenta Expulsada • Sanción Máxima",
-      heading: "Has sido expulsado por reincidencia grave",
-      description: "Volviste a usar lenguaje ofensivo tras recibir advertencia y bloqueo de 3 días. Tu cuenta queda expulsada y sin permiso para usar la app.",
-      detailHtml: "<div>• <strong>Sanción:</strong> Expulsión de la cuenta en MEZQUITALCONECTA.</div><div>• <strong>Funciones:</strong> Chat, publicaciones y acciones deshabilitadas.</div>"
-    });
+    showModerationDialog({ badge: "Expulsión", title: "Cuenta Expulsada", heading: "Sanción máxima aplicada", description: "Acceso deshabilitado.", detailHtml: "" });
     return true;
   }
-
   if (moderationState.infractions === 2) {
     moderationState.blockedUntil = now + (3 * 24 * 60 * 60 * 1000);
     saveModerationState();
-    showModerationDialog({
-      badge: "Bloqueado por 3 Días",
-      title: "Sanción Activada • 3 Días Sin Acceso",
-      heading: "Bloqueo de 3 días por reincidir con malas palabras",
-      description: "Ya habías recibido una advertencia previa. A partir de ahora quedas bloqueado por 3 días sin poder chatear ni hacer nada en la aplicación.",
-      detailHtml: "<div>• <strong>Duración del bloqueo:</strong> 3 días completos.</div><div>• <strong>Advertencia final:</strong> Si vuelves a hacerlo en estos 3 días, serás <strong>expulsado</strong>.</div>"
-    });
+    showModerationDialog({ badge: "Bloqueo 3 Días", title: "Sanción 3 Días", heading: "Bloqueo de 3 días activado", description: "Reincidencia detectada.", detailHtml: "" });
     return true;
   }
-
   moderationState.warnings = 1;
   saveModerationState();
-  showModerationDialog({
-    badge: "Advertencia 1 de 2",
-    title: "Advertencia de Moderación",
-    heading: "¡Cuidado! Se detectó una palabra ofensiva",
-    description: "Este mensaje no se envió. Tienes 1 advertencia por lenguaje prohibido (incluyendo variantes con letras repetidas, símbolos o números).",
-    detailHtml: "<div>• <strong>Siguiente falta:</strong> Bloqueo de <strong>3 días</strong> sin poder chatear ni hacer nada en la app.</div><div>• <strong>Tercera falta:</strong> <strong>Expulsión</strong> de la cuenta.</div>"
-  });
+  showModerationDialog({ badge: "Advertencia 1/2", title: "Advertencia", heading: "Lenguaje ofensivo bloqueado", description: "Siguiente falta: bloqueo de 3 días.", detailHtml: "" });
   return true;
+}
+
+let currentUser = JSON.parse(localStorage.getItem("mc_user_v7")) || {
+  name: "",
+  email: "",
+  community: "",
+  role: "Productor / Artesano",
+  authMethod: "",
+  registered: false,
+  acceptedTerms: false,
+  verified: false,
+  avatar: ""
+};
+
+function updateNavAccountLabel() {
+  const navEl = document.getElementById("navUserName");
+  if (!navEl) return;
+  if (currentUser && currentUser.registered && currentUser.name) {
+    navEl.textContent = currentUser.name.split(" ")[0];
+  } else {
+    navEl.textContent = t("navRegister");
+  }
 }
 
 function ensureRegisteredAccount() {
   if (isUserBlockedFor3Days()) return false;
-  if (!currentUser || !currentUser.registered || !currentUser.email || !currentUser.email.includes("@") || !currentUser.acceptedTerms) {
+  if (!currentUser || !currentUser.registered || !isValidEmailFormat(currentUser.email) || !currentUser.acceptedTerms) {
     document.getElementById("regFullName").value = currentUser?.name || "";
     document.getElementById("regEmail").value = currentUser?.email || "";
     document.getElementById("regCommunity").value = currentUser?.community || "";
@@ -701,105 +851,76 @@ function ensureRegisteredAccount() {
   return true;
 }
 
+function isEmailAlreadyTaken(emailToCheck) {
+  const target = normalizeEmail(emailToCheck);
+  if (!target) return false;
+  const inRegistry = registeredEmails.some(e => normalizeEmail(e) === target);
+  const inProducts = products.some(p => normalizeEmail(p.sellerEmail) === target);
+  return inRegistry || inProducts;
+}
+
 function completeAccountRegistration(e) {
   e.preventDefault();
   if (isUserBlockedFor3Days()) return;
   const fullName = document.getElementById("regFullName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
+  const rawEmail = document.getElementById("regEmail").value.trim();
+  const normEmail = normalizeEmail(rawEmail);
   const community = document.getElementById("regCommunity").value.trim();
   const accepted = document.getElementById("regAcceptTermsCheck").checked;
 
-  if (!fullName || !email || !email.includes("@") || !community || !accepted) {
-    alert("Debes completar tu nombre, un correo electrónico válido, tu comunidad y aceptar los acuerdos legales.");
+  if (!fullName || !community || !accepted) {
+    alert(t("alertCompleteReg"));
+    return;
+  }
+  if (!isValidEmailFormat(normEmail)) {
+    alert(t("alertInvalidEmail"));
+    return;
+  }
+  if (isEmailAlreadyTaken(normEmail)) {
+    alert(t("alertDuplicateEmail"));
     return;
   }
 
+  registeredEmails.push(normEmail);
   currentUser = {
     ...currentUser,
     name: fullName,
-    email,
+    email: normEmail,
     community,
     acceptedTerms: true,
     registered: true,
     verified: true,
-    authMethod: "Cuenta Registrada con Correo y Acuerdos Aceptados"
+    authMethod: normEmail
   };
-  document.getElementById("navUserName").textContent = (currentUser && currentUser.registered && currentUser.name) ? currentUser.name.split(" ")[0] : "Registrarse";
+
+  updateNavAccountLabel();
   saveAll();
   closeModal("registerAccountModal");
-  alert("¡Cuenta registrada y acuerdos legales aceptados! Ya puedes publicar y chatear.");
+  alert(t("alertRegSuccess"));
 }
 
-let currentUser = JSON.parse(localStorage.getItem("mc_user_v12")) || {
-  name: "",
-  email: "",
-  community: "Progreso de Obregón, Hgo.",
-  role: "Productor / Artesano",
-  authMethod: "Sin registrar",
-  registered: false,
-  acceptedTerms: false,
-  verified: false,
-  avatar: ""
-};
+function logoutCurrentSession() {
+  if (!confirm(t("profLogoutConfirm"))) return;
+  currentUser = {
+    name: "",
+    email: "",
+    community: "",
+    role: "Productor / Artesano",
+    authMethod: "",
+    registered: false,
+    acceptedTerms: false,
+    verified: false,
+    avatar: ""
+  };
+  localStorage.removeItem("mc_user_v7");
+  updateNavAccountLabel();
+  closeModal("profileModal");
+  alert(t("profLoggedOutAlert"));
+}
 
 let partnerLang = localStorage.getItem("mc_partner_lang_v7") || "oto";
-
-const phraseBank = {
-  greeting: {
-    es: "Buen día, ¿cómo está? ¿Cuántos kilos o piezas necesita?",
-    oto: "Xänho rä pa, ¿hanja gi 'bu̱? ¿Cuanto gi ne?",
-    nanu: "Buen día, ¿hanja gi 'bu̱? ¿Cuanto gi ne?",
-    nah: "Cualli tonalli, ¿quen tinemi? ¿Cuanto ticnequi?"
-  },
-  nopalOffer: {
-    es: "Buen día, tengo 40 kilos de nopal recién cortado. ¿Cuántos kilos necesita su familia?",
-    oto: "Xänho rä pa, di pe̱'tsi 40 kilos nopal hoki ya. ¿Cuanto gi ne pa rä familia?",
-    nanu: "Buen día, di pe̱'tsi 40 kilos nopal hoki ya. ¿Cuanto gi ne?",
-    nah: "Cualli tonalli, nicpia 40 kilos nopal axcan tlaxcalilli. ¿Cuanto ticnequi?"
-  },
-  craftOffer: {
-    es: "Hola, el camino de mesa bordado está listo en 3 días. ¿Le interesa en efectivo o trueque?",
-    oto: "Xänho, rä bordado hoki ha 3 pa. ¿Gi ne ko bojä o ko Üni?",
-    nanu: "Hola, bordado hoki ha 3 pa. ¿Gi ne ko bojä o ko Üni?",
-    nah: "Niltze, tlahcuilolli mochiua ipan 3 tonalli. ¿Ticnequi ica tomin o ica trueque?"
-  },
-  honeyOffer: {
-    es: "Tenemos miel pura de flor de mezquite en envase sellado de 1 litro.",
-    oto: "Di pe̱'tsi m'ëfi dega mezquite ha 1 litro.",
-    nanu: "Di pe̱'tsi miel pura dega mezquite ha 1 litro.",
-    nah: "Ticpia melli mezquite ipan 1 litro."
-  },
-  priceAsk: {
-    es: "¿Cuál es el último precio y dónde nos vemos para el trato?",
-    oto: "¿Te rä bojä ne habu̱ da nthe̱wi?",
-    nanu: "¿Te rä bojä ne habu̱ gi nthe̱wi?",
-    nah: "¿Quenon patlaliztli huan canin timonotzazque?"
-  },
-  barterReply: {
-    es: "Sí acepto Trueque 2.0, podemos intercambiar directo en el punto acordado.",
-    oto: "Hä di üni ko Üni 2.0, da üni habu̱ xänho.",
-    nanu: "Hä di üni ko Üni 2.0, da üni habu̱ gi nthe̱wi.",
-    nah: "Quema nicnequi Trueque 2.0, timopatlazque."
-  },
-  mapShare: {
-    es: "Te comparto la ubicación en Google Maps para vernos.",
-    oto: "Di udi rä mapa pa da nthe̱wi.",
-    nanu: "Di udi rä mapa pa gi nthe̱wi.",
-    nah: "Nimitztlatitlanilia mapa para timonotzazque."
-  }
-};
-
-function detectPhraseKey(text) {
-  const clean = (text || "").toLowerCase();
-  if (clean.includes("40 kilos") || clean.includes("nopal") && clean.includes("familia")) return "nopalOffer";
-  if (clean.includes("bordado") || clean.includes("3 días") || clean.includes("3 pa")) return "craftOffer";
-  if (clean.includes("miel") || clean.includes("m'ëfi") || clean.includes("melli")) return "honeyOffer";
-  if (clean.includes("precio") || clean.includes("bojä") || clean.includes("patlaliztli")) return "priceAsk";
-  if (clean.includes("trueque") || clean.includes("üni")) return "barterReply";
-  if (clean.includes("mapa") || clean.includes("ubicación")) return "mapShare";
-  if (clean.includes("buen día") || clean.includes("xänho") || clean.includes("cualli tonalli")) return "greeting";
-  return null;
-}
+let chats = JSON.parse(localStorage.getItem("mc_chats_v7")) || {};
+let dealsHistory = JSON.parse(localStorage.getItem("mc_deals_v7")) || [];
 
 const wordLexicon = {
   hola: { es: "hola", oto: "xänho", nanu: "xänho", nah: "niltze" },
@@ -816,20 +937,15 @@ const wordLexicon = {
 };
 
 function normalizeWord(w) {
-  return w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
 function translateChatMessage(msg, targetLang) {
   const sourceLang = msg.sourceLang || "es";
   const rawText = msg.text || "";
   if (!targetLang || sourceLang === targetLang) {
-    return { displayText: rawText, isTranslated: false, sourceLang };
+    return { displayText: rawText, isTranslated: false };
   }
-  const key = msg.phraseKey || detectPhraseKey(rawText);
-  if (key && phraseBank[key] && phraseBank[key][targetLang]) {
-    return { displayText: phraseBank[key][targetLang], isTranslated: true, sourceLang };
-  }
-
   let changedAny = false;
   const translatedTokens = rawText.split(/(\s+)/).map(token => {
     const match = token.match(/^([^a-zA-ZñÑáéíóúÁÉÍÓÚäëïöüÄËÏÖÜ'’]+)?([a-zA-ZñÑáéíóúÁÉÍÓÚäëïöüÄËÏÖÜ'’]+)([^a-zA-ZñÑáéíóúÁÉÍÓÚäëïöüÄËÏÖÜ'’]+)?$/);
@@ -839,64 +955,35 @@ function translateChatMessage(msg, targetLang) {
     if (wordLexicon[norm] && wordLexicon[norm][targetLang]) {
       changedAny = true;
       let out = wordLexicon[norm][targetLang];
-      if (word[0] === word[0].toUpperCase()) {
-        out = out.charAt(0).toUpperCase() + out.slice(1);
-      }
+      if (word[0] === word[0].toUpperCase()) out = out.charAt(0).toUpperCase() + out.slice(1);
       return `${lead}${out}${trail}`;
     }
     return token;
   });
-
-  if (changedAny) {
-    return { displayText: translatedTokens.join(""), isTranslated: true, sourceLang };
-  }
-
-  return { displayText: rawText, isTranslated: false, sourceLang };
+  return { displayText: changedAny ? translatedTokens.join("") : rawText, isTranslated: changedAny };
 }
 
 function setPartnerLanguage(langCode) {
-  partnerLang = phraseBank.greeting[langCode] ? langCode : "oto";
+  partnerLang = i18n[langCode] ? langCode : "oto";
   localStorage.setItem("mc_partner_lang_v7", partnerLang);
   renderWhatsAppSidebar();
   renderWhatsAppConversation();
 }
 
-let chats = JSON.parse(localStorage.getItem("mc_chats_v12")) || {
-  p1: [
-    { sender: "Don Anselmo Pérez", sourceLang: "oto", phraseKey: "nopalOffer", text: "Xänho rä pa, di pe̱'tsi 40 kilos nopal hoki ya. ¿Cuanto gi ne pa rä familia?", time: "09:15 AM" }
-  ],
-  p2: [
-    { sender: "Sra. Remedios Domínguez", sourceLang: "oto", phraseKey: "craftOffer", text: "Xänho, rä bordado hoki ha 3 pa. ¿Gi ne ko bojä o ko Üni?", time: "10:02 AM" }
-  ],
-  p3: [
-    { sender: "Familia Hernández", sourceLang: "es", phraseKey: "honeyOffer", text: "Tenemos miel pura de flor de mezquite en envase sellado de 1 litro.", time: "Ayer" }
-  ]
-};
-let dealsHistory = JSON.parse(localStorage.getItem("mc_deals_v6")) || [
-  { id: "d1", detail: "10 kg de Nopal limpio por 2 sacos de abono orgánico", partner: "Don Anselmo Pérez", date: "18/Nov/2026" }
-];
-
 function getLocalizedProduct(p) {
   const dict = i18n[currentLang] || i18n.es;
-  const seed = dict.seedProducts && dict.seedProducts[p.id];
   const unitText = (dict.units && dict.units[p.unit]) || p.unit;
   const freshText = (dict.freshnessMap && dict.freshnessMap[p.freshness]) || p.freshness;
-  return {
-    ...p,
-    title: seed ? seed.title : p.title,
-    desc: seed ? seed.desc : p.desc,
-    barterNeed: seed && p.barter ? seed.barterNeed : p.barterNeed,
-    unitText,
-    freshText
-  };
+  return { ...p, unitText, freshText };
 }
 
 function saveAll() {
-  localStorage.setItem("mc_lang_v6", currentLang);
-  localStorage.setItem("mc_products_v6", JSON.stringify(products));
-  localStorage.setItem("mc_user_v12", JSON.stringify(currentUser));
-  localStorage.setItem("mc_chats_v12", JSON.stringify(chats));
-  localStorage.setItem("mc_deals_v6", JSON.stringify(dealsHistory));
+  localStorage.setItem("mc_lang_v7", currentLang);
+  localStorage.setItem("mc_products_v7", JSON.stringify(products));
+  localStorage.setItem("mc_emails_v7", JSON.stringify(registeredEmails));
+  localStorage.setItem("mc_user_v7", JSON.stringify(currentUser));
+  localStorage.setItem("mc_chats_v7", JSON.stringify(chats));
+  localStorage.setItem("mc_deals_v7", JSON.stringify(dealsHistory));
   updateChatBadge();
   if (typeof pushStateToCloud === "function") {
     pushStateToCloud();
@@ -907,25 +994,23 @@ function applyTranslations(langCode) {
   currentLang = i18n[langCode] ? langCode : "es";
   const dict = i18n[currentLang];
   const selectEl = document.getElementById("langSelect");
-  if (selectEl && selectEl.value !== currentLang) {
-    selectEl.value = currentLang;
-  }
+  if (selectEl && selectEl.value !== currentLang) selectEl.value = currentLang;
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
-    if (dict[key] !== undefined) {
-      el.textContent = dict[key];
-    }
+    if (dict[key] !== undefined) el.textContent = dict[key];
   });
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
     const key = el.getAttribute("data-i18n-placeholder");
-    if (dict[key] !== undefined) {
-      el.setAttribute("placeholder", dict[key]);
-    }
+    if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
   });
 
+  updateNavAccountLabel();
+  updateCloudBadgeUi(Boolean(cloudDb));
+  calculateBarter();
   saveAll();
+  renderSharedProductBanner();
   renderCatalog();
   if (!document.getElementById("whatsappChatView").classList.contains("hidden")) {
     renderWhatsAppSidebar();
@@ -950,12 +1035,14 @@ function switchView(view) {
 }
 
 function openProductChat(productId) {
+  if (!ensureRegisteredAccount()) return;
   activeChatProductId = productId;
-  const raw = products.find(item => item.id === productId) || products[0];
+  const raw = products.find(item => item.id === productId);
+  if (!raw) return;
   const p = getLocalizedProduct(raw);
   if (!chats[productId]) {
     chats[productId] = [
-      { sender: p.seller, text: `Hola, soy ${p.seller} de ${p.community}. ¿Cómo podemos acordar sobre "${p.title}"?`, time: "Ahora" }
+      { sender: p.seller, sourceLang: "es", text: `${p.seller} • ${p.title} (${p.community})`, time: "Ahora" }
     ];
   }
   saveAll();
@@ -986,6 +1073,7 @@ function selectWaConversation(productId) {
 
 function renderWhatsAppSidebar() {
   const listEl = document.getElementById("waChatList");
+  if (!listEl) return;
   const filterQ = (document.getElementById("waSearchInput")?.value || "").toLowerCase();
   const chatIds = Array.from(new Set([...Object.keys(chats), ...products.map(p => p.id)]));
 
@@ -995,7 +1083,7 @@ function renderWhatsAppSidebar() {
       if (!raw || raw.suspended) return null;
       const prod = getLocalizedProduct(raw);
       const msgs = chats[pid] || [];
-      const lastRaw = msgs[msgs.length - 1] || { text: "Iniciar conversación directa", time: "", sender: prod.seller };
+      const lastRaw = msgs[msgs.length - 1] || { text: prod.title, time: "", sender: prod.seller };
       const isMeLast = lastRaw.sender === currentUser.name;
       const targetForLast = isMeLast ? partnerLang : currentLang;
       const lastTranslated = lastRaw.isMap ? { displayText: lastRaw.text } : translateChatMessage(lastRaw, targetForLast);
@@ -1004,12 +1092,17 @@ function renderWhatsAppSidebar() {
     .filter(Boolean)
     .filter(({ prod, lastMsg }) => !filterQ || `${prod.seller} ${prod.title} ${lastMsg.displayText}`.toLowerCase().includes(filterQ));
 
+  if (!items.length) {
+    listEl.innerHTML = `<div class="p-4 text-xs text-stone-500 text-center">${t("emptyCatalogTitle")}</div>`;
+    return;
+  }
+
   listEl.innerHTML = items.map(({ prod, lastMsg }) => {
     const isSelected = prod.id === activeChatProductId;
     return `
       <button type="button" onclick="selectWaConversation('${prod.id}')" class="w-full text-left px-4 py-3 flex items-center gap-3 transition ${isSelected ? "bg-emerald-50 border-l-4 border-[#143D24]" : "hover:bg-stone-50"}">
-        <div class="w-11 h-11 rounded-full bg-[#143D24] text-amber-300 font-extrabold flex items-center justify-center text-sm shrink-0">
-          ${prod.seller.charAt(0)}
+        <div class="w-10 h-10 rounded-full bg-[#143D24] text-amber-300 font-extrabold flex items-center justify-center text-sm shrink-0">
+          ${(prod.seller || "M").charAt(0).toUpperCase()}
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center justify-between gap-2">
@@ -1021,40 +1114,25 @@ function renderWhatsAppSidebar() {
         </div>
       </button>
     `;
-  }).join("") + (adminDeletionLogs.length ? `
-    <div class="col-span-full mt-2 bg-red-50/90 border border-red-200 rounded-2xl p-4 space-y-2">
-      <div class="flex items-center justify-between">
-        <h4 class="text-xs sm:text-sm font-extrabold text-red-900 flex items-center gap-1.5">
-          <i class="fa-solid fa-shield-halved text-red-700"></i> Avisos de Moderación Administrativa (${adminDeletionLogs.length})
-        </h4>
-        ${(moderationState && moderationState.isAdmin) ? `<button type="button" onclick="openAdminPanel()" class="text-xs font-bold text-red-800 underline">Gestionar en Panel Admin</button>` : ""}
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-        ${adminDeletionLogs.map(log => `
-          <div class="bg-white border border-red-200 rounded-xl p-3 text-xs">
-            <div class="font-bold text-stone-900">Publicación eliminada: <span class="text-red-700">${log.title}</span> (${log.seller})</div>
-            <div class="text-red-800 font-semibold mt-0.5">Causa: ${log.category}</div>
-            <div class="text-stone-600 mt-0.5">Motivo: ${log.reason}</div>
-          </div>
-        `).join("")}
-      </div>
-    </div>
-  ` : "");
+  }).join("");
 }
 
 function renderWhatsAppConversation() {
   const raw = products.find(item => item.id === activeChatProductId) || products[0];
-  const p = getLocalizedProduct(raw);
-  if (!chats[p.id]) {
-    chats[p.id] = [
-      { sender: p.seller, sourceLang: partnerLang, phraseKey: "greeting", text: phraseBank.greeting[partnerLang] || phraseBank.greeting.es, time: "Ahora" }
-    ];
+  if (!raw) {
+    document.getElementById("waActiveTitle").textContent = t("selectChatTitle");
+    document.getElementById("waActiveSub").textContent = t("selectChatSub");
+    document.getElementById("waMessagesContainer").innerHTML = "";
+    return;
   }
+  activeChatProductId = raw.id;
+  const p = getLocalizedProduct(raw);
+  if (!chats[p.id]) chats[p.id] = [];
 
   const pSelect = document.getElementById("partnerLangSelect");
   if (pSelect && pSelect.value !== partnerLang) pSelect.value = partnerLang;
 
-  document.getElementById("waActiveAvatar").textContent = p.seller.charAt(0);
+  document.getElementById("waActiveAvatar").textContent = (p.seller || "M").charAt(0).toUpperCase();
   document.getElementById("waActiveTitle").textContent = `${p.seller} • ${p.title}`;
   document.getElementById("waActiveSub").textContent = `${p.community} • $${p.price}/${p.unitText}`;
 
@@ -1064,19 +1142,18 @@ function renderWhatsAppConversation() {
   box.innerHTML = msgs.map(m => {
     const isMe = m.sender === currentUser.name;
     const viewerLang = isMe ? partnerLang : currentLang;
-    const tr = m.isMap ? { displayText: m.text, isTranslated: false } : translateChatMessage(m, viewerLang);
-    const safeSpoken = encodeURIComponent(`${m.sender} dice: ${tr.displayText}`);
+    const tr = m.isMap ? { displayText: m.text } : translateChatMessage(m, viewerLang);
+    const safeSpoken = encodeURIComponent(`${m.sender}: ${tr.displayText}`);
     return `
       <div class="flex flex-col ${isMe ? "items-end" : "items-start"}">
         <div class="flex items-end gap-1.5 max-w-[88%] sm:max-w-[75%]">
-          ${!isMe ? `<button type="button" onclick="speakText(decodeURIComponent('${safeSpoken}'))" class="text-mezquital-forest hover:text-mezquital-deep bg-white/90 border border-stone-200 w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm" title="Escuchar mensaje en voz alta"><i class="fa-solid fa-volume-high text-[11px]"></i></button>` : ""}
-          <div class="${isMe ? "bg-[#DCFCE7] text-stone-900 border border-emerald-200 rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl" : "bg-white text-stone-800 border border-stone-200 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"} px-3.5 py-2 text-xs sm:text-sm shadow-sm leading-relaxed">
+          ${!isMe ? `<button type="button" onclick="speakText(decodeURIComponent('${safeSpoken}'))" class="text-mezquital-forest bg-white border border-stone-200 w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm"><i class="fa-solid fa-volume-high text-[11px]"></i></button>` : ""}
+          <div class="${isMe ? "bg-[#DCFCE7] text-stone-900 border border-emerald-200 rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl" : "bg-white text-stone-800 border border-stone-200 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"} px-3.5 py-2 text-xs sm:text-sm shadow-sm leading-relaxed break-words">
             ${!isMe ? `<div class="text-[11px] font-bold text-mezquital-forest mb-0.5">${m.sender}</div>` : ""}
             ${m.isMap ? `<a href="${m.mapUrl}" target="_blank" rel="noopener" class="underline font-bold text-blue-700 flex items-center gap-1.5"><i class="fa-solid fa-map-location-dot"></i> ${tr.displayText}</a>` : tr.displayText}
-            ${tr.isTranslated ? `<div class="text-[10px] italic text-emerald-800 mt-0.5">Traducido automáticamente</div>` : ""}
-            <div class="text-[10px] text-stone-400 text-right mt-1">${m.time}</div>
+            <div class="text-[10px] text-stone-400 text-right mt-1">${m.time || ""}</div>
           </div>
-          ${isMe ? `<button type="button" onclick="speakText(decodeURIComponent('${safeSpoken}'))" class="text-stone-600 hover:text-mezquital-deep bg-white/90 border border-stone-200 w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm" title="Escuchar mensaje en voz alta"><i class="fa-solid fa-volume-high text-[11px]"></i></button>` : ""}
+          ${isMe ? `<button type="button" onclick="speakText(decodeURIComponent('${safeSpoken}'))" class="text-stone-600 bg-white border border-stone-200 w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm"><i class="fa-solid fa-volume-high text-[11px]"></i></button>` : ""}
         </div>
       </div>
     `;
@@ -1085,7 +1162,9 @@ function renderWhatsAppConversation() {
   box.scrollTop = box.scrollHeight;
 }
 
+// Administración
 let adminDeletionLogs = JSON.parse(localStorage.getItem("mc_admin_deletions_v14")) || [];
+const ADMIN_SECRET_CODE = "monty555";
 
 function saveAdminDeletions() {
   localStorage.setItem("mc_admin_deletions_v14", JSON.stringify(adminDeletionLogs));
@@ -1093,64 +1172,21 @@ function saveAdminDeletions() {
 
 function syncAdminUiVisibility() {
   const adminBtn = document.getElementById("adminHeaderBtn");
-  if (adminBtn) {
-    if (moderationState && moderationState.isAdmin) {
-      adminBtn.classList.remove("hidden");
-    } else {
-      adminBtn.classList.add("hidden");
-    }
-  }
+  if (!adminBtn) return;
+  if (moderationState && moderationState.isAdmin) adminBtn.classList.remove("hidden");
+  else adminBtn.classList.add("hidden");
 }
 
-function activateSupremeAdminMode(sourcePlace) {
-  moderationState = {
-    infractions: 0,
-    warnings: 0,
-    blockedUntil: 0,
-    expelled: false,
-    isAdmin: true
-  };
+function activateSupremeAdminMode() {
+  moderationState = { infractions: 0, warnings: 0, blockedUntil: 0, expelled: false, isAdmin: true };
   saveModerationState();
-
-  currentUser = {
-    ...currentUser,
-    name: (currentUser && currentUser.name) ? currentUser.name : "Cristian Contreras",
-    email: (currentUser && currentUser.email) ? currentUser.email : "admin@mezquitalconecta.mx",
-    community: (currentUser && currentUser.community) ? currentUser.community : "Progreso de Obregón, Hgo.",
-    role: "Administrador Supremo",
-    authMethod: "Acceso Admin Supremo (monty555)",
-    registered: true,
-    acceptedTerms: true,
-    verified: true
-  };
-
-  const navNameEl = document.getElementById("navUserName");
-  if (navNameEl) navNameEl.textContent = currentUser.name.split(" ")[0];
-  if (typeof saveAll === "function") saveAll();
-
   const chatInputEl = document.getElementById("chatTextInput");
-  if (chatInputEl && chatInputEl.value.trim().toLowerCase() === ADMIN_SECRET_CODE.toLowerCase()) {
-    chatInputEl.value = "";
-  }
+  if (chatInputEl && chatInputEl.value.trim().toLowerCase() === ADMIN_SECRET_CODE) chatInputEl.value = "";
   const searchInputEl = document.getElementById("searchInput");
-  if (searchInputEl && searchInputEl.value.trim().toLowerCase() === ADMIN_SECRET_CODE.toLowerCase()) {
-    searchInputEl.value = "";
-  }
-
+  if (searchInputEl && searchInputEl.value.trim().toLowerCase() === ADMIN_SECRET_CODE) searchInputEl.value = "";
   syncAdminUiVisibility();
-  if (typeof switchMainView === "function") {
-    switchMainView("catalog");
-  }
+  switchView("catalog");
   renderCatalog();
-  if (typeof showModerationDialog === "function") {
-    showModerationDialog({
-      badge: "Modo Admin Activado (monty555)",
-      title: "Control Total del Catálogo Habilitado",
-      heading: "Ya puedes borrar cualquier publicación del catálogo",
-      description: "Ahora verás el botón rojo «Borrar (Admin)» directamente en cada publicación del catálogo. Selecciónalo en la publicación que quieras eliminar para escribir el porqué.",
-      detailHtml: "<div>• <strong>Paso 1:</strong> Ubica en el catálogo la publicación de cualquier persona.</div><div>• <strong>Paso 2:</strong> Pulsa <strong>«Borrar (Admin)»</strong> en esa tarjeta, elige el motivo y escribe el porqué.</div>"
-    });
-  }
 }
 
 function openSingleAdminDelete(productId) {
@@ -1158,15 +1194,14 @@ function openSingleAdminDelete(productId) {
   const prod = products.find(p => p.id === productId);
   if (!prod) return;
   const loc = getLocalizedProduct(prod);
-
   document.getElementById("singleAdminDeleteProductId").value = prod.id;
   document.getElementById("singleAdminDeleteReason").value = "";
   document.getElementById("singleAdminDeletePreview").innerHTML = `
-    <img src="${prod.img || prod.image}" alt="${loc.title}" class="w-16 h-16 rounded-xl object-cover border border-red-200 shrink-0" />
+    <img src="${prod.image}" alt="${loc.title}" class="w-16 h-16 rounded-xl object-cover border border-red-200 shrink-0" />
     <div class="min-w-0 text-xs space-y-0.5">
       <div class="font-extrabold text-stone-900 truncate">${loc.title}</div>
-      <div class="text-stone-700 font-semibold">Publicado por: <span class="text-red-800">${prod.seller}</span></div>
-      <div class="text-stone-500">${prod.community} • $${prod.price}/${prod.unit}</div>
+      <div class="text-stone-700 font-semibold">${prod.seller}</div>
+      <div class="text-stone-500">${prod.community} • $${prod.price}/${loc.unitText}</div>
     </div>
   `;
   openModal("adminSingleDeleteModal");
@@ -1178,20 +1213,11 @@ function submitSingleAdminDelete(e) {
   const pid = document.getElementById("singleAdminDeleteProductId").value;
   const category = document.getElementById("singleAdminDeleteCategory").value;
   const reasonText = document.getElementById("singleAdminDeleteReason").value.trim();
-
-  if (!pid || !reasonText) {
-    alert("Escribe el porqué de la eliminación antes de confirmar.");
-    return;
-  }
-
+  if (!pid || !reasonText) return;
   const prod = products.find(p => p.id === pid);
   if (!prod) return;
-
   prod.deletedByAdmin = true;
   prod.suspended = true;
-  prod.adminDeleteCategory = category;
-  prod.adminDeleteReason = reasonText;
-
   adminDeletionLogs.unshift({
     id: "del_" + Date.now(),
     productId: prod.id,
@@ -1202,7 +1228,6 @@ function submitSingleAdminDelete(e) {
     reason: reasonText,
     date: new Date().toLocaleString("es-MX")
   });
-
   saveAll();
   saveAdminDeletions();
   closeModal("adminSingleDeleteModal");
@@ -1213,50 +1238,23 @@ function openAdminPanel(preselectProductId) {
   if (!moderationState || !moderationState.isAdmin) return;
   const selectEl = document.getElementById("adminTargetProductSelect");
   const activeProds = products.filter(p => !p.suspended && !p.deletedByAdmin);
-
   if (selectEl) {
-    if (!activeProds.length) {
-      selectEl.innerHTML = `<option value="">No hay publicaciones activas</option>`;
-    } else {
-      selectEl.innerHTML = activeProds.map(p => {
-        const loc = getLocalizedProduct(p);
-        return `<option value="${p.id}" ${preselectProductId === p.id ? "selected" : ""}>${loc.title} — ${p.seller} ($${p.price})</option>`;
-      }).join("");
-    }
+    selectEl.innerHTML = activeProds.map(p => `<option value="${p.id}" ${preselectProductId === p.id ? "selected" : ""}>${p.title} — ${p.seller}</option>`).join("");
   }
-
   renderAdminDeletedLogs();
   openModal("adminPanelModal");
 }
 
 function confirmAdminDeleteProduct() {
   if (!moderationState || !moderationState.isAdmin) return;
-  const selectEl = document.getElementById("adminTargetProductSelect");
-  const catEl = document.getElementById("adminDeleteCategory");
-  const reasonEl = document.getElementById("adminDeleteReasonInput");
-
-  const pid = selectEl ? selectEl.value : "";
-  const category = catEl ? catEl.value : "Incumplir normas de la comunidad";
-  const reasonText = (reasonEl ? reasonEl.value : "").trim();
-
-  if (!pid) {
-    alert("Selecciona una publicación válida para eliminar.");
-    return;
-  }
-  if (!reasonText) {
-    alert("Escribe el porqué de la eliminación (motivo específico o incumplimiento de normas) antes de confirmar.");
-    if (reasonEl) reasonEl.focus();
-    return;
-  }
-
+  const pid = document.getElementById("adminTargetProductSelect")?.value || "";
+  const category = document.getElementById("adminDeleteCategory")?.value || "";
+  const reasonText = (document.getElementById("adminDeleteReasonInput")?.value || "").trim();
+  if (!pid || !reasonText) return;
   const prod = products.find(p => p.id === pid);
   if (!prod) return;
-
   prod.deletedByAdmin = true;
   prod.suspended = true;
-  prod.adminDeleteCategory = category;
-  prod.adminDeleteReason = reasonText;
-
   adminDeletionLogs.unshift({
     id: "del_" + Date.now(),
     productId: prod.id,
@@ -1267,8 +1265,7 @@ function confirmAdminDeleteProduct() {
     reason: reasonText,
     date: new Date().toLocaleString("es-MX")
   });
-
-  if (reasonEl) reasonEl.value = "";
+  document.getElementById("adminDeleteReasonInput").value = "";
   saveAll();
   saveAdminDeletions();
   renderCatalog();
@@ -1276,14 +1273,8 @@ function confirmAdminDeleteProduct() {
 }
 
 function restoreAdminDeletedProduct(productId) {
-  if (!moderationState || !moderationState.isAdmin) return;
   const prod = products.find(p => p.id === productId);
-  if (prod) {
-    prod.deletedByAdmin = false;
-    prod.suspended = false;
-    delete prod.adminDeleteCategory;
-    delete prod.adminDeleteReason;
-  }
+  if (prod) { prod.deletedByAdmin = false; prod.suspended = false; }
   adminDeletionLogs = adminDeletionLogs.filter(item => item.productId !== productId);
   saveAll();
   saveAdminDeletions();
@@ -1294,35 +1285,20 @@ function restoreAdminDeletedProduct(productId) {
 function renderAdminDeletedLogs() {
   const listEl = document.getElementById("adminDeletedLogsList");
   if (!listEl) return;
-  if (!adminDeletionLogs.length) {
-    listEl.innerHTML = `<p class="text-xs text-stone-500 bg-stone-50 border border-stone-200 rounded-xl p-3">Aún no hay publicaciones eliminadas por el administrador.</p>`;
-    return;
-  }
   listEl.innerHTML = adminDeletionLogs.map(log => `
-    <div class="bg-red-50/70 border border-red-200 rounded-xl p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <div class="space-y-0.5">
-        <div class="font-extrabold text-red-950">${log.title} <span class="font-normal text-stone-600">(${log.seller} • ${log.community})</span></div>
-        <div class="text-red-800 font-bold">Motivo: ${log.category}</div>
-        <div class="text-stone-700">Detalle: "${log.reason}"</div>
-        <div class="text-[10px] text-stone-500">${log.date}</div>
+    <div class="bg-red-50/70 border border-red-200 rounded-xl p-3 text-xs flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="font-extrabold text-red-950 truncate">${log.title} (${log.seller})</div>
+        <div class="text-red-800">${log.category}: ${log.reason}</div>
       </div>
-      <button type="button" onclick="restoreAdminDeletedProduct('${log.productId}')" class="bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-bold px-3 py-1.5 rounded-lg shrink-0 transition">
-        Restaurar
-      </button>
+      <button type="button" onclick="restoreAdminDeletedProduct('${log.productId}')" class="bg-white border border-stone-300 font-bold px-2.5 py-1 rounded-lg shrink-0">Restaurar</button>
     </div>
   `).join("");
 }
 
 function resetAllModerationFromAdmin() {
-  moderationState = {
-    infractions: 0,
-    warnings: 0,
-    blockedUntil: 0,
-    expelled: false,
-    isAdmin: true
-  };
+  moderationState = { infractions: 0, warnings: 0, blockedUntil: 0, expelled: false, isAdmin: true };
   saveModerationState();
-  alert("Todas las advertencias, bloqueos de 3 días y expulsiones fueron limpiados.");
 }
 
 function exitAdminMode() {
@@ -1333,11 +1309,9 @@ function exitAdminMode() {
   closeModal("adminPanelModal");
 }
 
-const ADMIN_SECRET_CODE = "monty555";
-
 function unlockAdminBySecretCode(rawText) {
-  if ((rawText || "").trim().toLowerCase() === ADMIN_SECRET_CODE.toLowerCase()) {
-    activateSupremeAdminMode("chat");
+  if ((rawText || "").trim().toLowerCase() === ADMIN_SECRET_CODE) {
+    activateSupremeAdminMode();
     return true;
   }
   return false;
@@ -1354,16 +1328,15 @@ function sendChatMessage(e) {
     return;
   }
   if (!ensureRegisteredAccount()) return;
+  if (!activeChatProductId) return;
   if (hasBadWords(text)) {
-    registerBadWordInfraction(text);
+    registerBadWordInfraction();
     return;
   }
   if (!chats[activeChatProductId]) chats[activeChatProductId] = [];
-  const pKey = detectPhraseKey(text);
   chats[activeChatProductId].push({
     sender: currentUser.name,
     sourceLang: currentLang,
-    phraseKey: pKey,
     text,
     time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
   });
@@ -1374,15 +1347,15 @@ function sendChatMessage(e) {
 }
 
 function shareMeetingLocation() {
-  if (!ensureRegisteredAccount()) return;
-  const raw = products.find(item => item.id === activeChatProductId) || products[0];
-  const p = getLocalizedProduct(raw);
-  const query = encodeURIComponent(p ? p.community : "Valle del Mezquital, Hidalgo");
+  if (!ensureRegisteredAccount() || !activeChatProductId) return;
+  const raw = products.find(item => item.id === activeChatProductId);
+  if (!raw) return;
+  const query = encodeURIComponent(raw.community || "Valle del Mezquital, Hidalgo");
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
-  if (!chats[p.id]) chats[p.id] = [];
-  chats[p.id].push({
+  if (!chats[raw.id]) chats[raw.id] = [];
+  chats[raw.id].push({
     sender: currentUser.name,
-    text: `Ubicación en Google Maps (${p.community})`,
+    text: `Google Maps (${raw.community})`,
     isMap: true,
     mapUrl,
     time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
@@ -1393,24 +1366,25 @@ function shareMeetingLocation() {
 }
 
 function registerClosedDeal() {
-  if (!ensureRegisteredAccount()) return;
-  const raw = products.find(item => item.id === activeChatProductId) || products[0];
-  const p = getLocalizedProduct(raw);
+  if (!ensureRegisteredAccount() || !activeChatProductId) return;
+  const raw = products.find(item => item.id === activeChatProductId);
+  if (!raw) return;
   dealsHistory.unshift({
     id: "d" + Date.now(),
-    detail: `Acuerdo por ${p.title} (${p.barter ? "Efectivo / Trueque 2.0" : "Efectivo"})`,
-    partner: p.seller,
+    detail: `${raw.title} ($${raw.price})`,
+    partner: raw.seller,
     date: new Date().toLocaleDateString("es-MX")
   });
   saveAll();
-  alert("Trato guardado en el historial de negociaciones de Mi Cuenta.");
+  alert(t("alertDealSaved"));
 }
 
 function updateChatBadge() {
-  document.getElementById("chatCountBadge").textContent = Object.keys(chats).length;
+  const badge = document.getElementById("chatCountBadge");
+  if (badge) badge.textContent = Object.keys(chats).length;
 }
 
-// Carrusel principal y galería
+// Carrusel Principal
 function goToHeroSlide(index) {
   const slides = document.querySelectorAll(".hero-slide");
   const dots = document.querySelectorAll(".hero-dot");
@@ -1432,64 +1406,50 @@ function goToHeroSlide(index) {
 }
 function nextHeroSlide() { goToHeroSlide(heroIndex + 1); }
 function prevHeroSlide() { goToHeroSlide(heroIndex - 1); }
-setInterval(nextHeroSlide, 6000);
-
-let touchStartX = 0;
-const heroBox = document.getElementById("heroCarouselBox");
-if (heroBox) {
-  heroBox.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-  heroBox.addEventListener("touchend", (e) => {
-    const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 45) diff < 0 ? nextHeroSlide() : prevHeroSlide();
-  }, { passive: true });
-}
-
-function scrollGallery(dir) {
-  const track = document.getElementById("natureGalleryTrack");
-  if (track) track.scrollBy({ left: dir * 280, behavior: "smooth" });
-}
+setInterval(nextHeroSlide, 6500);
 
 function scrollToCatalog(cat) {
   switchView("catalog");
   setCategory(cat);
-  document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth" });
 }
 
-// Accesibilidad: tamaño de texto y voz
+// Accesibilidad y Voz segura multi-navegador (Chrome, Safari iOS, Huawei, Oppo, Honor)
 function changeFontSize(delta) {
   baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
   document.documentElement.style.setProperty("--base-font-size", baseFontSize + "px");
 }
 
 function speakText(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = "es-MX";
-  window.speechSynthesis.speak(utter);
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "es-MX";
+    window.speechSynthesis.speak(utter);
+  } catch (err) {}
 }
 
 function speakProduct(id) {
   const raw = products.find(item => item.id === id);
   if (!raw) return;
   const p = getLocalizedProduct(raw);
-  const barterText = p.barter ? `Acepta trueque por ${p.barterNeed}.` : "Pago en efectivo contra entrega.";
-  speakText(
-    `${p.title}. Precio de referencia: ${p.price} pesos por ${p.unitText}. Disponibles: ${p.qty} ${p.unitText}. Ubicación: ${p.community}. Responsable: ${p.seller}. ${barterText}`
-  );
+  const barterText = p.barter ? `${t("barterTag")}: ${p.barterNeed}.` : "";
+  speakText(`${p.title}. $${p.price} / ${p.unitText}. ${p.qty} ${p.unitText}. ${p.community}. ${p.seller}. ${barterText}`);
 }
 
 function createSpeechRecognizer(onText) {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    alert("El reconocimiento de voz requiere un navegador compatible como Google Chrome.");
+  if (!SpeechRecognition) return null;
+  try {
+    const recog = new SpeechRecognition();
+    recog.lang = "es-MX";
+    recog.interimResults = false;
+    recog.onresult = (e) => onText(e.results[0][0].transcript);
+    return recog;
+  } catch (err) {
     return null;
   }
-  const recog = new SpeechRecognition();
-  recog.lang = "es-MX";
-  recog.interimResults = false;
-  recog.onresult = (e) => onText(e.results[0][0].transcript);
-  return recog;
 }
 
 function startVoiceSearch() {
@@ -1523,6 +1483,52 @@ function dictateChatMessage() {
   recog.start();
 }
 
+// Vista destacada cuando alguien entra desde un enlace único (?producto=ID) o escanea un QR
+function renderSharedProductBanner() {
+  const box = document.getElementById("sharedProductHighlight");
+  const body = document.getElementById("sharedProductHighlightBody");
+  if (!box || !body) return;
+  if (!highlightedProductId) {
+    box.classList.add("hidden");
+    return;
+  }
+  const raw = products.find(p => p.id === highlightedProductId && !p.suspended);
+  if (!raw) {
+    box.classList.add("hidden");
+    return;
+  }
+  const p = getLocalizedProduct(raw);
+  box.classList.remove("hidden");
+  body.innerHTML = `
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <img src="${p.image}" alt="${p.title}" class="w-20 h-20 rounded-xl object-cover border border-stone-200 shrink-0" />
+        <div class="min-w-0">
+          <span class="inline-block bg-emerald-100 text-emerald-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">${t("sharedProductBadge")}</span>
+          <h2 class="font-extrabold text-base sm:text-lg text-stone-900 truncate">${p.title} — $${p.price} / ${p.unitText}</h2>
+          <p class="text-xs text-stone-600 truncate">${p.seller} • ${p.community} • ID: ${p.id}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+        <button type="button" onclick="openProductChat('${p.id}')" class="flex-1 sm:flex-initial bg-mezquital-deep hover:bg-mezquital-forest text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+          <i class="fa-solid fa-comments mr-1"></i> ${t("chatActionBtn")}
+        </button>
+        <button type="button" onclick="clearSharedProductHighlight()" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3 py-2.5 rounded-xl transition">
+          ${t("closeSharedBannerBtn")}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function clearSharedProductHighlight() {
+  highlightedProductId = null;
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+  renderSharedProductBanner();
+}
+
 // Catálogo y filtros
 function setCategory(cat) {
   currentCategory = cat;
@@ -1537,18 +1543,18 @@ function setCategory(cat) {
 
 function renderCatalog() {
   const rawSearchVal = (document.getElementById("searchInput")?.value || "").trim();
-  if (rawSearchVal.toLowerCase() === ADMIN_SECRET_CODE.toLowerCase()) {
-    activateSupremeAdminMode("search");
+  if (rawSearchVal.toLowerCase() === ADMIN_SECRET_CODE) {
+    activateSupremeAdminMode();
     return;
   }
   const grid = document.getElementById("catalogGrid");
   if (!grid) return;
-  const dict = i18n[currentLang] || i18n.es;
+
   const q = rawSearchVal.toLowerCase();
   const onlyBarter = Boolean(document.getElementById("onlyBarterFilter")?.checked);
-  const chatBtnLabel = dict.chatActionBtn || "Chat";
-  const barterTagLabel = dict.barterTag || "Trueque";
-  const barterBadgeLabel = dict.barterBadge || "Trueque 2.0";
+  const chatBtnLabel = t("chatActionBtn");
+  const barterTagLabel = t("barterTag");
+  const barterBadgeLabel = t("barterBadge");
 
   const visible = products
     .filter(p => {
@@ -1562,47 +1568,36 @@ function renderCatalog() {
     .map(getLocalizedProduct);
 
   if (!visible.length) {
-    grid.innerHTML = `<div class="col-span-full bg-white border border-stone-200 rounded-2xl text-center py-12 text-stone-500 font-medium">No se encontraron publicaciones con los filtros seleccionados.</div>`;
+    grid.innerHTML = `
+      <div class="col-span-full bg-white border border-stone-200 rounded-2xl text-center py-12 px-4 space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-mezquital-forest mx-auto flex items-center justify-center text-xl">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+        <h3 class="font-bold text-stone-900 text-base">${t("emptyCatalogTitle")}</h3>
+        <p class="text-xs text-stone-500 max-w-md mx-auto">${t("emptyCatalogDesc")}</p>
+      </div>`;
     return;
   }
 
-  const adminTopBanner = (moderationState && moderationState.isAdmin) ? `
-    <div class="col-span-full bg-gradient-to-r from-red-900 via-red-800 to-stone-900 text-white rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-md border border-red-400/40">
-      <div class="flex items-center gap-2.5 text-xs sm:text-sm">
-        <span class="w-8 h-8 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center font-black shrink-0"><i class="fa-solid fa-shield-halved"></i></span>
-        <div>
-          <div class="font-extrabold">Modo Administrador Activo • Selección Directa en Catálogo</div>
-          <div class="text-red-100 text-[11px] sm:text-xs">Haz clic en el botón rojo <strong>«Borrar (Admin)»</strong> de cualquier publicación para eliminarla y registrar el motivo.</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="openAdminPanel()" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3 py-1.5 rounded-xl border border-white/20 transition">
-          Ver Eliminadas (${adminDeletionLogs.length})
-        </button>
-        <button type="button" onclick="exitAdminMode()" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs px-3 py-1.5 rounded-xl transition">
-          Salir Admin
-        </button>
-      </div>
-    </div>
-  ` : "";
-
-  grid.innerHTML = adminTopBanner + visible.map(p => {
-    const avgStars = p.reviews.length
+  grid.innerHTML = visible.map(p => {
+    const avgStars = (p.reviews && p.reviews.length)
       ? (p.reviews.reduce((acc, r) => acc + r.stars, 0) / p.reviews.length).toFixed(1)
       : "5.0";
-    const freshBadge = p.freshness.includes("Hoy")
+    const freshBadge = (p.freshness || "").includes("Hoy")
       ? "bg-emerald-100 text-emerald-900 border border-emerald-200"
       : "bg-amber-100 text-amber-900 border border-amber-200";
+    const saleModeTranslated = p.saleMode === "Mayoreo" ? t("saleWholesale")
+      : (p.saleMode === "Mayoreo y Menudeo" ? t("saleBoth") : t("saleRetail"));
 
     return `
-      <article class="bg-white rounded-2xl shadow-sm border border-stone-200/90 overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+      <article class="bg-white rounded-2xl shadow-sm border border-stone-200/90 overflow-hidden flex flex-col justify-between hover:shadow-md transition min-w-0">
         <div>
-          <div class="relative h-48 bg-stone-200">
-            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 ${freshBadge} text-xs font-bold px-2.5 py-1 rounded-full">
+          <div class="relative h-48 bg-stone-200 overflow-hidden">
+            <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 ${freshBadge} text-xs font-bold px-2.5 py-1 rounded-full max-w-[72%] truncate">
               ${p.freshText}
             </span>
-            <button type="button" onclick="speakProduct('${p.id}')" class="absolute top-3 right-3 bg-white/95 hover:bg-mezquital-deep hover:text-white text-mezquital-deep w-9 h-9 rounded-full shadow-sm flex items-center justify-center transition" title="Escuchar información en voz alta">
+            <button type="button" onclick="speakProduct('${p.id}')" class="absolute top-3 right-3 bg-white/95 hover:bg-mezquital-deep hover:text-white text-mezquital-deep w-9 h-9 rounded-full shadow-sm flex items-center justify-center transition">
               <i class="fa-solid fa-volume-high text-sm"></i>
             </button>
             ${p.barter ? `<span class="absolute bottom-3 left-3 bg-amber-400 text-stone-950 text-xs font-extrabold px-2.5 py-1 rounded-lg shadow-sm">${barterBadgeLabel}</span>` : ""}
@@ -1610,32 +1605,32 @@ function renderCatalog() {
 
           <div class="p-4 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
-              <h3 class="font-bold text-base text-stone-900 leading-snug">${p.title}</h3>
+              <h3 class="font-bold text-base text-stone-900 leading-snug break-words min-w-0">${p.title}</h3>
               <span class="bg-emerald-50 text-mezquital-deep font-extrabold text-sm px-2.5 py-1 rounded-lg border border-emerald-200 shrink-0">
                 $${p.price} / ${p.unitText}
               </span>
             </div>
 
-            <p class="text-xs text-stone-600 leading-relaxed">${p.desc}</p>
+            <p class="text-xs text-stone-600 leading-relaxed break-words">${p.desc}</p>
 
-            ${p.barter ? `<div class="bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 text-xs text-amber-950"><span class="font-bold">${barterTagLabel}:</span> ${p.barterNeed}</div>` : ""}
+            ${p.barter ? `<div class="bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 text-xs text-amber-950 break-words"><span class="font-bold">${barterTagLabel}:</span> ${p.barterNeed}</div>` : ""}
 
             <div class="bg-stone-50 border border-stone-200/80 rounded-xl p-2.5 text-xs text-stone-700 space-y-1">
               <div class="flex flex-wrap items-center justify-between gap-1">
-                <span><strong class="text-stone-900">Modalidad:</strong> <span class="font-bold text-mezquital-deep">${p.saleMode || "Menudeo"}</span></span>
-                <span><strong class="text-stone-900">Venta:</strong> ${p.unitText}</span>
+                <span><strong class="text-stone-900">${t("saleModeLabel")}</strong> <span class="font-bold text-mezquital-deep">${saleModeTranslated}</span></span>
+                <span><strong class="text-stone-900">${t("saleTypeLabel")}</strong> ${p.unitText}</span>
               </div>
-              ${(p.pricePerKilo && Number(p.pricePerKilo) > 0) ? `<div><strong class="text-stone-900">Precio por kilo:</strong> <span class="font-extrabold text-emerald-800">$${Number(p.pricePerKilo)} / kg</span></div>` : ""}
-              ${(p.wholesalePrice && Number(p.wholesalePrice) > 0) ? `<div><strong class="text-stone-900">Mayoreo:</strong> <span class="font-bold text-amber-900">$${Number(p.wholesalePrice)}</span> ${p.wholesaleMin ? `<span class="text-stone-500">(${p.wholesaleMin})</span>` : ""}</div>` : ""}
+              ${(p.pricePerKilo && Number(p.pricePerKilo) > 0) ? `<div><strong class="text-stone-900">${t("kiloPriceTag")}</strong> <span class="font-extrabold text-emerald-800">$${Number(p.pricePerKilo)} / kg</span></div>` : ""}
+              ${(p.wholesalePrice && Number(p.wholesalePrice) > 0) ? `<div><strong class="text-stone-900">${t("wholesaleTag")}</strong> <span class="font-bold text-amber-900">$${Number(p.wholesalePrice)}</span> ${p.wholesaleMin ? `<span class="text-stone-500">(${p.wholesaleMin})</span>` : ""}</div>` : ""}
             </div>
 
             <div class="text-xs text-stone-600 space-y-1.5 pt-1">
               <div><i class="fa-solid fa-boxes-stacked text-mezquital-forest mr-1.5"></i> <strong class="text-stone-800">${p.qty} ${p.unitText}</strong></div>
-              <div><i class="fa-solid fa-location-dot text-amber-700 mr-1.5"></i> ${p.community}</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <span class="font-medium text-stone-700"><i class="fa-solid fa-circle-check text-mezquital-forest mr-1"></i> ${p.seller}</span>
-                <button type="button" onclick="openReviewsModal('${p.id}')" class="text-amber-700 font-bold hover:underline">
-                  ★ ${avgStars} (${p.reviews.length})
+              <div class="truncate"><i class="fa-solid fa-location-dot text-amber-700 mr-1.5"></i> ${p.community}</div>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span class="font-medium text-stone-700 truncate"><i class="fa-solid fa-circle-check text-mezquital-forest mr-1"></i> ${p.seller}</span>
+                <button type="button" onclick="openReviewsModal('${p.id}')" class="text-amber-700 font-bold hover:underline shrink-0">
+                  ★ ${avgStars} (${(p.reviews || []).length})
                 </button>
               </div>
             </div>
@@ -1646,11 +1641,11 @@ function renderCatalog() {
           <button type="button" onclick="openProductChat('${p.id}')" class="flex-1 bg-mezquital-deep hover:bg-mezquital-forest text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
             <i class="fa-solid fa-comments"></i> ${chatBtnLabel}
           </button>
-          <button type="button" onclick="openQrModal('${p.id}')" class="bg-stone-100 hover:bg-stone-200 text-stone-700 p-2.5 rounded-xl transition" title="Código QR">
+          <button type="button" onclick="openQrModal('${p.id}')" class="bg-stone-100 hover:bg-stone-200 text-stone-700 p-2.5 rounded-xl transition shrink-0" title="QR">
             <i class="fa-solid fa-qrcode"></i>
           </button>
-          ${(moderationState && moderationState.isAdmin) ? `<button type="button" onclick="openSingleAdminDelete('${p.id}')" class="bg-red-700 hover:bg-red-800 text-white px-3 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm" title="Seleccionar y eliminar esta publicación como Admin"><i class="fa-solid fa-trash-can"></i><span>Borrar (Admin)</span></button>` : ""}
-          <button type="button" onclick="reportProduct('${p.id}')" class="bg-red-50 hover:bg-red-100 text-red-700 p-2.5 rounded-xl text-xs font-bold transition" title="Reportar publicación (${p.reports}/8)">
+          ${(moderationState && moderationState.isAdmin) ? `<button type="button" onclick="openSingleAdminDelete('${p.id}')" class="bg-red-700 hover:bg-red-800 text-white px-2.5 py-2.5 rounded-xl text-xs font-extrabold transition shrink-0"><i class="fa-solid fa-trash-can"></i></button>` : ""}
+          <button type="button" onclick="reportProduct('${p.id}')" class="bg-red-50 hover:bg-red-100 text-red-700 p-2.5 rounded-xl text-xs font-bold transition shrink-0">
             <i class="fa-solid fa-flag"></i>
           </button>
         </div>
@@ -1663,17 +1658,12 @@ function reportProduct(id) {
   const p = products.find(item => item.id === id);
   if (!p) return;
   p.reports = (p.reports || 0) + 1;
-  if (p.reports >= 8) {
-    p.suspended = true;
-    alert(`La publicación y cuenta de "${p.seller}" alcanzaron 8 reportes comunitarios y fueron suspendidas permanentemente.`);
-  } else {
-    alert(`Reporte registrado (${p.reports} de 8). Al llegar a 8 reportes se suspende automáticamente.`);
-  }
+  if (p.reports >= 8) p.suspended = true;
   saveAll();
   renderCatalog();
 }
 
-// Publicación de productos con imagen resiliente
+// Compresión ligera de imagen (evita saturar los 1 GiB de Firestore y carga rápido en todos los teléfonos)
 function previewProductImg(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
@@ -1681,14 +1671,14 @@ function previewProductImg(e) {
   reader.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 760;
+      const maxW = 540;
       const scale = img.width > maxW ? (maxW / img.width) : 1;
       const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
       const ctx = canvas.getContext("2d");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      uploadedBase64 = canvas.toDataURL("image/jpeg", 0.72);
+      uploadedBase64 = canvas.toDataURL("image/jpeg", 0.62);
       const prev = document.getElementById("prodImagePreview");
       const status = document.getElementById("prodImgStatus");
       prev.src = uploadedBase64;
@@ -1700,19 +1690,11 @@ function previewProductImg(e) {
   reader.readAsDataURL(file);
 }
 
-function makeOfflineSvgPlaceholder(titleText) {
-  const safeLabel = (titleText || "Producto Mezquital").slice(0, 26).replace(/[<>&"]/g, "");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="#1E5631"/><circle cx="300" cy="155" r="56" fill="#F59E0B"/><text x="300" y="255" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${safeLabel}</text><text x="300" y="290" font-family="Arial,sans-serif" font-size="16" fill="#D1FAE5" text-anchor="middle">MEZQUITALCONECTA</text></svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
 function syncKiloFromUnitIfKilos() {
   const unit = document.getElementById("prodUnit")?.value;
   const price = document.getElementById("prodPrice")?.value;
   const kiloInput = document.getElementById("prodPricePerKilo");
-  if (unit === "Kilos" && kiloInput && price) {
-    kiloInput.value = price;
-  }
+  if (unit === "Kilos" && kiloInput && price) kiloInput.value = price;
 }
 
 function toggleKiloPriceField() {
@@ -1723,22 +1705,14 @@ function handlePublishProduct(e) {
   e.preventDefault();
   if (!ensureRegisteredAccount()) return;
 
-  const imgInputEl = document.getElementById("prodImageInput");
-  const hasFileSelected = imgInputEl && imgInputEl.files && imgInputEl.files.length > 0;
-  if (!uploadedBase64 && !hasFileSelected) {
-    if (typeof showModerationDialog === "function") {
-      showModerationDialog({
-        badge: "Imagen Obligatoria",
-        title: "Fotografía Requerida para Publicar",
-        heading: "Debes adjuntar una imagen de tu producto",
-        description: "Para mantener un catálogo confiable y profesional en el Valle del Mezquital, es obligatorio subir una fotografía real o de referencia de tu producto antes de publicar.",
-        detailHtml: "<div>• <strong>Requisito:</strong> Selecciona una imagen en <em>Fotografía del Producto (Obligatoria)</em>.</div><div>• <strong>Tip:</strong> Muestra claramente el producto, presentación o empaque.</div>"
-      });
-    } else {
-      alert("Es obligatorio subir una fotografía de tu producto para poder publicarlo.");
-    }
+  if (!uploadedBase64) {
+    alert(t("alertImgRequired"));
     return;
   }
+
+  const productId = generateUniqueProductId();
+  const uniqueUrl = buildProductUniqueUrl(productId);
+  const qrPayload = uniqueUrl;
 
   const titleVal = document.getElementById("prodTitle").value.trim();
   const descVal = document.getElementById("prodDesc").value.trim();
@@ -1753,7 +1727,10 @@ function handlePublishProduct(e) {
   const wholesaleMinVal = (document.getElementById("prodWholesaleMin")?.value || "").trim();
 
   const newProd = {
-    id: "p" + Date.now(),
+    id: productId,
+    uniqueUrl,
+    qrCodeData: qrPayload,
+    createdAt: new Date().toISOString(),
     category: document.getElementById("prodCat").value,
     title: titleVal,
     desc: descVal,
@@ -1766,10 +1743,11 @@ function handlePublishProduct(e) {
     unit: unitVal,
     freshness: document.getElementById("prodFreshness").value,
     seller: currentUser.name,
+    sellerEmail: currentUser.email,
     sellerVerified: true,
     community: locVal,
     barter: document.getElementById("prodBarterCheck").checked,
-    barterNeed: document.getElementById("prodBarterNeed").value.trim() || "Insumos agrícolas o artesanales",
+    barterNeed: document.getElementById("prodBarterNeed").value.trim() || "Trueque 2.0",
     reports: 0,
     suspended: false,
     image: uploadedBase64,
@@ -1778,29 +1756,29 @@ function handlePublishProduct(e) {
 
   products.unshift(newProd);
   chats[newProd.id] = [
-    { sender: currentUser.name, text: `Publiqué "${newProd.title}" (${newProd.qty} ${newProd.unit}) en ${newProd.community}.`, time: "Ahora" }
+    { sender: currentUser.name, sourceLang: currentLang, text: `${newProd.title} (${newProd.qty} ${newProd.unit}) - ${newProd.community}`, time: "Ahora" }
   ];
 
   uploadedBase64 = "";
   document.getElementById("publishForm").reset();
   document.getElementById("barterNeedBox").classList.add("hidden");
   document.getElementById("prodImagePreview").classList.add("hidden");
-  const status = document.getElementById("prodImgStatus");
-  if (status) status.classList.add("hidden");
+  document.getElementById("prodImgStatus")?.classList.add("hidden");
 
   saveAll();
   switchView("catalog");
   setCategory("todos");
   closeModal("publishModal");
-  alert(`¡"${newProd.title}" ya quedó registrado en el catálogo!`);
+  alert(t("alertPublishedOk"));
 }
 
-// Reseñas y calificación
+// Reseñas
 function openReviewsModal(productId) {
   activeReviewProductId = productId;
   const p = products.find(x => x.id === productId);
+  if (!p) return;
   const list = document.getElementById("reviewsList");
-  list.innerHTML = p.reviews.length
+  list.innerHTML = (p.reviews && p.reviews.length)
     ? p.reviews.map(r => `
         <div class="bg-stone-50 border border-stone-200 rounded-xl p-3">
           <div class="flex justify-between text-xs font-bold text-stone-800">
@@ -1810,18 +1788,20 @@ function openReviewsModal(productId) {
           <p class="text-xs text-stone-600 mt-1">${r.text}</p>
         </div>
       `).join("")
-    : `<p class="text-xs text-stone-500">Aún no hay comentarios registrados para este producto.</p>`;
+    : `<p class="text-xs text-stone-500">${t("revEmpty")}</p>`;
   openModal("reviewsModal");
 }
 
 function submitReview(e) {
   e.preventDefault();
+  if (!ensureRegisteredAccount()) return;
   const p = products.find(x => x.id === activeReviewProductId);
   if (!p) return;
+  if (!Array.isArray(p.reviews)) p.reviews = [];
   p.reviews.push({
     user: currentUser.name,
     stars: Number(document.getElementById("reviewStars").value),
-    text: document.getElementById("reviewComment").value
+    text: document.getElementById("reviewComment").value.trim()
   });
   document.getElementById("reviewComment").value = "";
   saveAll();
@@ -1829,72 +1809,71 @@ function submitReview(e) {
   openReviewsModal(activeReviewProductId);
 }
 
-// Perfil, Cuenta de Google / Comunitaria e Historial
+// Perfil, Sesión Persistente y Cerrar Sesión
 function openProfileOrAuth() {
   const container = document.getElementById("profileModalContent");
+  if (!currentUser || !currentUser.registered || !currentUser.email) {
+    container.innerHTML = `
+      <div class="text-center space-y-4 py-3">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-mezquital-forest mx-auto flex items-center justify-center text-2xl border border-emerald-200">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-extrabold text-base text-stone-900">${t("profNotLoggedTitle")}</h4>
+          <p class="text-xs text-stone-600 leading-relaxed">${t("profNotLoggedDesc")}</p>
+        </div>
+        <button type="button" onclick="closeModal('profileModal'); ensureRegisteredAccount();" class="w-full bg-mezquital-deep hover:bg-mezquital-forest text-white font-bold py-3 rounded-xl transition">
+          ${t("profOpenRegBtn")}
+        </button>
+      </div>
+    `;
+    openModal("profileModal");
+    return;
+  }
+
   container.innerHTML = `
     <div class="space-y-4">
       <div class="flex items-center gap-3.5 bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200">
         <div class="w-14 h-14 rounded-full bg-mezquital-deep text-white flex items-center justify-center text-xl font-bold overflow-hidden shrink-0">
-          ${currentUser.avatar ? `<img src="${currentUser.avatar}" class="w-full h-full object-cover" />` : (currentUser.name ? currentUser.name[0] : "M")}
+          ${currentUser.avatar ? `<img src="${currentUser.avatar}" class="w-full h-full object-cover" />` : currentUser.name.charAt(0).toUpperCase()}
         </div>
-        <div class="min-w-0">
-          <h4 class="font-extrabold text-base text-stone-900 truncate">${currentUser.name || "Invitado"}</h4>
-          <p class="text-xs text-stone-600 truncate">${currentUser.email || "Sin correo"} • ${currentUser.community}</p>
-          <span class="inline-block mt-1.5 bg-white text-mezquital-deep border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-            <i class="fa-solid fa-circle-check mr-1"></i> ${currentUser.authMethod || "Usuario Verificado"}
-          </span>
-        </div>
-      </div>
-
-      <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-2">
-        <p class="text-xs font-bold text-stone-800">Vincular o cambiar Cuenta de Google (Prototipo):</p>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="googleEmailInput" type="email" value="${currentUser.email}" placeholder="tu.correo@gmail.com" class="flex-1 border border-stone-300 rounded-xl px-3 py-2 text-xs bg-white" />
-          <button type="button" onclick="linkGoogleAccount()" class="bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center justify-center gap-2 transition shrink-0">
-            <i class="fa-brands fa-google text-red-600"></i> Conectar Google
-          </button>
+        <div class="min-w-0 flex-1">
+          <h4 class="font-extrabold text-base text-stone-900 truncate">${currentUser.name}</h4>
+          <p class="text-xs text-stone-600 truncate">${currentUser.email}</p>
+          <p class="text-xs text-mezquital-forest font-semibold truncate">${currentUser.community}</p>
         </div>
       </div>
 
       <form onsubmit="updateUserProfile(event)" class="space-y-2.5 border-b border-stone-200 pb-4">
-        <label class="font-bold text-xs block text-stone-800">Datos del perfil y fotografía:</label>
+        <label class="font-bold text-xs block text-stone-800">${t("profDataLabel")}</label>
         <input id="profName" type="text" value="${currentUser.name}" class="w-full border border-stone-300 rounded-xl p-2.5" required />
         <input id="profComm" type="text" value="${currentUser.community}" class="w-full border border-stone-300 rounded-xl p-2.5" required />
         <input type="file" accept="image/*" onchange="updateAvatar(event)" class="text-xs text-stone-600" />
-        <button type="submit" class="bg-mezquital-deep hover:bg-mezquital-forest text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-          Guardar Cambios
+        <button type="submit" class="bg-mezquital-deep hover:bg-mezquital-forest text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+          ${t("profSaveBtn")}
         </button>
       </form>
 
       <div>
-        <h5 class="font-bold text-stone-900 mb-2"><i class="fa-solid fa-handshake mr-1.5 text-mezquital-forest"></i> Historial de Negociaciones Cerradas</h5>
-        <div class="space-y-2 max-h-40 overflow-y-auto">
-          ${dealsHistory.map(d => `
+        <h5 class="font-bold text-stone-900 mb-2"><i class="fa-solid fa-handshake mr-1.5 text-mezquital-forest"></i> ${t("profDealsTitle")}</h5>
+        <div class="space-y-2 max-h-36 overflow-y-auto">
+          ${dealsHistory.length ? dealsHistory.map(d => `
             <div class="bg-stone-50 border border-stone-200 rounded-xl p-2.5 text-xs">
               <div class="font-bold text-mezquital-deep">${d.detail}</div>
-              <div class="text-stone-500 mt-0.5">Con: ${d.partner} • Fecha: ${d.date}</div>
+              <div class="text-stone-500 mt-0.5">${d.partner} • ${d.date}</div>
             </div>
-          `).join("")}
+          `).join("") : `<p class="text-xs text-stone-500">${t("profNoDeals")}</p>`}
         </div>
+      </div>
+
+      <div class="pt-2 border-t border-stone-200">
+        <button type="button" onclick="logoutCurrentSession()" class="w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-from-bracket"></i> ${t("profLogoutBtn")}
+        </button>
       </div>
     </div>
   `;
   openModal("profileModal");
-}
-
-function linkGoogleAccount() {
-  const emailVal = (document.getElementById("googleEmailInput")?.value || "").trim();
-  if (!emailVal || !emailVal.includes("@")) {
-    alert("Ingresa un correo válido (por ejemplo de Google) para vincular la cuenta.");
-    return;
-  }
-  currentUser.email = emailVal;
-  currentUser.authMethod = "Cuenta de Google Vinculada";
-  currentUser.verified = true;
-  saveAll();
-  openProfileOrAuth();
-  alert(`Cuenta vinculada: ${emailVal}`);
 }
 
 function updateAvatar(e) {
@@ -1913,67 +1892,78 @@ function updateUserProfile(e) {
   e.preventDefault();
   currentUser.name = document.getElementById("profName").value.trim();
   currentUser.community = document.getElementById("profComm").value.trim();
-  document.getElementById("navUserName").textContent = (currentUser && currentUser.registered && currentUser.name) ? currentUser.name.split(" ")[0] : "Registrarse";
+  updateNavAccountLabel();
   saveAll();
   closeModal("profileModal");
 }
 
 // Calculadora de Trueque
 function calculateBarter() {
-  const valA = Number(document.getElementById("calcItemA").value);
-  const qtyA = Number(document.getElementById("calcQtyA").value) || 1;
-  const valB = Number(document.getElementById("calcItemB").value);
+  const itemA = document.getElementById("calcItemA");
+  const qtyAEl = document.getElementById("calcQtyA");
+  const itemB = document.getElementById("calcItemB");
+  const resEl = document.getElementById("calcResultText");
+  if (!itemA || !qtyAEl || !itemB || !resEl) return;
+  const valA = Number(itemA.value) || 1;
+  const qtyA = Number(qtyAEl.value) || 1;
+  const valB = Number(itemB.value) || 1;
   const totalValue = valA * qtyA;
   const suggestedB = (totalValue / valB).toFixed(1);
-  document.getElementById("calcResultText").textContent = `${suggestedB} unidades equivalentes ($${totalValue} MXN ref.)`;
+  resEl.textContent = `${suggestedB} ($${totalValue} MXN)`;
 }
 
-// Generador QR
+// Generador QR Único por Producto + Enlace Único Compartible
 function openQrModal(productId) {
   const raw = products.find(x => x.id === productId);
   if (!raw) return;
   const p = getLocalizedProduct(raw);
+  const uniqueUrl = raw.uniqueUrl || buildProductUniqueUrl(raw.id);
+  currentQrShareUrl = uniqueUrl;
+
   document.getElementById("qrProductTitle").textContent = `${p.title} — ${p.seller}`;
+  const urlInput = document.getElementById("qrUniqueUrlInput");
+  if (urlInput) urlInput.value = uniqueUrl;
+
   const container = document.getElementById("qrcodeContainer");
   container.innerHTML = "";
   new QRCode(container, {
-    text: `MEZQUITALCONECTA | ${p.title} | ${p.seller} | ${p.community}`,
-    width: 160,
-    height: 160
+    text: uniqueUrl,
+    width: 170,
+    height: 170,
+    correctLevel: QRCode.CorrectLevel.M
   });
   openModal("qrModal");
 }
 
-function openPublishModal() { if (!ensureRegisteredAccount()) return; openModal("publishModal"); }
-function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
-function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-
-window.addEventListener("online", () => document.getElementById("offlineBadge").classList.add("hidden"));
-window.addEventListener("offline", () => document.getElementById("offlineBadge").classList.remove("hidden"));
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+function copyCurrentProductUrl() {
+  if (!currentQrShareUrl) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(currentQrShareUrl).then(() => alert(t("copiedLinkAlert"))).catch(() => {});
+  } else {
+    const inp = document.getElementById("qrUniqueUrlInput");
+    if (inp) { inp.select(); document.execCommand("copy"); alert(t("copiedLinkAlert")); }
+  }
 }
 
-// Escuchar cambio de idioma desde el selector
+function openPublishModal() { if (!ensureRegisteredAccount()) return; openModal("publishModal"); }
+function openModal(id) { document.getElementById(id)?.classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
+
+window.addEventListener("online", () => document.getElementById("offlineBadge")?.classList.add("hidden"));
+window.addEventListener("offline", () => document.getElementById("offlineBadge")?.classList.remove("hidden"));
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
 const langSelectEl = document.getElementById("langSelect");
 if (langSelectEl) {
   langSelectEl.value = currentLang;
   langSelectEl.addEventListener("change", (ev) => applyTranslations(ev.target.value));
 }
 
-// Sincronización automática en la nube vía Firebase Firestore (configuración por defecto embebida)
-const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAxYx9Dohk1tQ0kLf5FgPwQMe7JKYMGgGk",
-  authDomain: "mezquitalconecta.firebaseapp.com",
-  projectId: "mezquitalconecta",
-  storageBucket: "mezquitalconecta.firebasestorage.app",
-  messagingSenderId: "318120807147",
-  appId: "1:318120807147:web:5c4c2245a1af68b8dc8cae"
-};
-
+// Sincronización en la Nube vía Firebase Cloud Firestore
 const CLOUD_CONFIG_STORAGE_KEY = "mc_firebase_config_v1";
-const CLOUD_DISABLED_KEY = "mc_firebase_disabled_v1";
 const CLOUD_DOC_PATH = ["mezquitalconecta_shared", "public_state"];
 
 let cloudDb = null;
@@ -1981,27 +1971,24 @@ let cloudUnsubscribe = null;
 let isApplyingCloudSnapshot = false;
 
 function getStoredCloudConfig() {
-  if (localStorage.getItem(CLOUD_DISABLED_KEY) === "1") {
-    return null;
+  if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
+    return DEFAULT_FIREBASE_CONFIG;
   }
   try {
     const raw = localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-    }
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
   } catch (err) {}
-  return DEFAULT_FIREBASE_CONFIG;
+  return null;
 }
 
 function parseLooseFirebaseConfig(inputText) {
   const cleaned = (inputText || "").trim();
   if (!cleaned) return null;
-  try {
-    return JSON.parse(cleaned);
-  } catch (e) {}
+  try { return JSON.parse(cleaned); } catch (e) {}
   const extractField = (field) => {
-    const m = cleaned.match(new RegExp(field + "\\s*:\\s*['\"]([^'\"]+)['\"]"));
+    const m = cleaned.match(new RegExp(field + "\s*:\s*['\"]([^'\"]+)['\"]"));
     return m ? m[1] : "";
   };
   const cfg = {
@@ -2013,38 +2000,32 @@ function parseLooseFirebaseConfig(inputText) {
     appId: extractField("appId")
   };
   if (cfg.apiKey && cfg.projectId) return cfg;
-  throw new Error("Configuración incompleta. Asegúrate de incluir apiKey y projectId.");
+  throw new Error("apiKey / projectId");
 }
 
 function updateCloudBadgeUi(active) {
   const lbl = document.getElementById("cloudSyncLabel");
   const btn = document.getElementById("cloudSyncBtn");
-  if (lbl) {
-    lbl.textContent = active ? "Nube Activa" : "Conectar Nube";
-  }
+  if (lbl) lbl.textContent = active ? t("cloudBtnActive") : t("cloudBtnLocal");
   if (btn) {
-    if (active) {
-      btn.className = "bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-300/50 px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm";
-    } else {
-      btn.className = "bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 border border-emerald-400/30 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition";
-    }
+    btn.className = active
+      ? "bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-300/50 px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm"
+      : "bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 border border-emerald-400/30 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition";
   }
 }
 
 function openCloudConfigModal() {
-  const existing = getStoredCloudConfig() || DEFAULT_FIREBASE_CONFIG;
+  const existing = getStoredCloudConfig();
   const ta = document.getElementById("cloudConfigJsonInput");
   const banner = document.getElementById("cloudStatusBanner");
-  if (ta) {
-    ta.value = JSON.stringify(existing, null, 2);
-  }
+  if (ta) ta.value = existing ? JSON.stringify(existing, null, 2) : "";
   if (banner) {
     if (cloudDb && existing) {
       banner.className = "bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-950 font-semibold";
-      banner.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i> Nube automática activa (Proyecto: <strong>${existing.projectId}</strong>). Todos los dispositivos comparten el catálogo.`;
+      banner.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i> Firebase: <strong>${existing.projectId}</strong>`;
     } else {
       banner.className = "bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950";
-      banner.innerHTML = `<strong>Sincronización en pausa:</strong> Guarda la configuración para activar el catálogo compartido entre dispositivos.`;
+      banner.innerHTML = `<strong>Firebase:</strong> ${t("cloudBtnLocal")}`;
     }
   }
   openModal("cloudConfigModal");
@@ -2055,26 +2036,18 @@ function saveCloudConfigFromForm(e) {
   const raw = document.getElementById("cloudConfigJsonInput")?.value || "";
   try {
     const cfg = parseLooseFirebaseConfig(raw);
-    if (!cfg) {
-      alert("Pega tu configuración de Firebase antes de guardar.");
-      return;
-    }
-    localStorage.removeItem(CLOUD_DISABLED_KEY);
+    if (!cfg) return;
     localStorage.setItem(CLOUD_CONFIG_STORAGE_KEY, JSON.stringify(cfg));
     initCloudSync(true);
     closeModal("cloudConfigModal");
   } catch (err) {
-    alert(err.message || "No se pudo leer la configuración de Firebase.");
+    alert(err.message);
   }
 }
 
 function clearCloudConfig() {
   localStorage.removeItem(CLOUD_CONFIG_STORAGE_KEY);
-  localStorage.setItem(CLOUD_DISABLED_KEY, "1");
-  if (typeof cloudUnsubscribe === "function") {
-    cloudUnsubscribe();
-    cloudUnsubscribe = null;
-  }
+  if (typeof cloudUnsubscribe === "function") { cloudUnsubscribe(); cloudUnsubscribe = null; }
   cloudDb = null;
   updateCloudBadgeUi(false);
   closeModal("cloudConfigModal");
@@ -2084,7 +2057,8 @@ function pushStateToCloud() {
   if (!cloudDb || isApplyingCloudSnapshot) return;
   try {
     cloudDb.collection(CLOUD_DOC_PATH[0]).doc(CLOUD_DOC_PATH[1]).set({
-      products: products,
+      products,
+      registeredEmails,
       adminDeletionLogs: typeof adminDeletionLogs !== "undefined" ? adminDeletionLogs : [],
       updatedAt: new Date().toISOString()
     }, { merge: true }).catch(() => {});
@@ -2097,22 +2071,14 @@ function initCloudSync(pushInitialIfEmpty) {
     updateCloudBadgeUi(false);
     return;
   }
-
   try {
     const appName = "mezquitalconecta_cloud_app";
     let appInstance = null;
-    try {
-      appInstance = firebase.app(appName);
-    } catch (e) {
-      appInstance = firebase.initializeApp(cfg, appName);
-    }
+    try { appInstance = firebase.app(appName); } catch (e) { appInstance = firebase.initializeApp(cfg, appName); }
     cloudDb = appInstance.firestore();
     updateCloudBadgeUi(true);
 
-    if (typeof cloudUnsubscribe === "function") {
-      cloudUnsubscribe();
-    }
-
+    if (typeof cloudUnsubscribe === "function") cloudUnsubscribe();
     const docRef = cloudDb.collection(CLOUD_DOC_PATH[0]).doc(CLOUD_DOC_PATH[1]);
     cloudUnsubscribe = docRef.onSnapshot((snap) => {
       if (!snap.exists) {
@@ -2122,16 +2088,21 @@ function initCloudSync(pushInitialIfEmpty) {
       const data = snap.data() || {};
       isApplyingCloudSnapshot = true;
       try {
-        if (Array.isArray(data.products) && data.products.length > 0) {
+        if (Array.isArray(data.products)) {
           products = data.products;
-          localStorage.setItem("mc_products_v6", JSON.stringify(products));
+          localStorage.setItem("mc_products_v7", JSON.stringify(products));
         }
-        if (Array.isArray(data.adminDeletionLogs) && typeof adminDeletionLogs !== "undefined") {
+        if (Array.isArray(data.registeredEmails)) {
+          registeredEmails = Array.from(new Set([...registeredEmails, ...data.registeredEmails]));
+          localStorage.setItem("mc_emails_v7", JSON.stringify(registeredEmails));
+        }
+        if (Array.isArray(data.adminDeletionLogs)) {
           adminDeletionLogs = data.adminDeletionLogs;
           localStorage.setItem("mc_admin_deletions_v14", JSON.stringify(adminDeletionLogs));
         }
-        if (typeof renderCatalog === "function") renderCatalog();
-        if (typeof renderWhatsAppSidebar === "function") renderWhatsAppSidebar();
+        renderSharedProductBanner();
+        renderCatalog();
+        renderWhatsAppSidebar();
       } finally {
         isApplyingCloudSnapshot = false;
       }
@@ -2143,10 +2114,19 @@ function initCloudSync(pushInitialIfEmpty) {
   }
 }
 
+// Detectar parámetro ?producto=ID al abrir enlace compartido o escanear QR
+(function detectSharedProductFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const pid = params.get("producto");
+    if (pid) highlightedProductId = pid;
+  } catch (err) {}
+})();
+
 // Inicialización
-document.getElementById("navUserName").textContent = (currentUser && currentUser.registered && currentUser.name) ? currentUser.name.split(" ")[0] : "Registrarse";
+updateNavAccountLabel();
 updateChatBadge();
 calculateBarter();
 syncAdminUiVisibility();
-initCloudSync(true);
+initCloudSync(false);
 applyTranslations(currentLang);
