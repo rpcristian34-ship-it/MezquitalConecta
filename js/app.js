@@ -974,32 +974,17 @@
   document.getElementById("btn-google-signin").addEventListener("click", function () {
     var statusEl = document.getElementById("auth-email-status");
     var errEl = document.getElementById("auth-error");
+    var emailInput = document.getElementById("inp-email");
     errEl.classList.add("hidden");
 
-    var existingEmail = state.user && state.user.email ? state.user.email : "";
-    var googleAccount = window.prompt("Google Account", existingEmail);
-    if (!googleAccount) return;
-
-    var normalized = googleAccount.trim().toLowerCase();
-    if (normalized.indexOf("@") === -1) {
-      errEl.textContent = "Google Account";
-      errEl.classList.remove("hidden");
-      return;
+    if (emailInput) {
+      emailInput.focus();
+      var currentVal = (emailInput.value || "").trim().toLowerCase();
+      if (currentVal && currentVal.indexOf("@") !== -1 && statusEl) {
+        statusEl.textContent = currentVal;
+        statusEl.classList.remove("hidden");
+      }
     }
-
-    var usedByOther =
-      state.registeredEmails.indexOf(normalized) !== -1 &&
-      (!state.user || state.user.email.toLowerCase() !== normalized);
-
-    if (usedByOther) {
-      errEl.textContent = normalized;
-      errEl.classList.remove("hidden");
-      return;
-    }
-
-    document.getElementById("inp-email").value = normalized;
-    statusEl.textContent = normalized;
-    statusEl.classList.remove("hidden");
   });
 
   document.getElementById("btn-maps-locate").addEventListener("click", function () {
