@@ -1,0 +1,16 @@
+MEZQUITALCONECTA - VERSIÓN WEB UNIVERSAL FINAL
+==============================================
+
+Estructura de carpetas (respetar rutas relativas exactas):
+- index.html
+- manifest.json
+- css/styles.css
+- js/data.js
+- js/app.js
+
+Correcciones aplicadas para compatibilidad total (iOS Safari, Android Chrome, Samsung, Huawei/Honor, Oppo, Nokia, LG y PC):
+1. Acceso 100% público sin bloqueo por correo, login ni permisos privados para visualizar el catálogo.
+2. Rutas relativas limpias (./css/styles.css y ./js/*.js) para que no se pierdan los estilos ni se muestre código plano al subirlo a GitHub Pages o cualquier servidor.
+3. Prefijos CSS (-webkit-box, -ms-flexbox, viewport-fit=cover, font-size: 16px en inputs) para evitar distorsiones y zoom forzado en iPhone y navegadores antiguos.
+4. JavaScript ES5/ES6 seguro con detección de soporte para búsqueda por voz (evita errores fatales en navegadores sin Web Speech API).
+5. Limpieza automática de Service Workers viejos que pudieran dejar atrapada una versión anterior dañada.

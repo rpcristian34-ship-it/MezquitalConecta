@@ -1,16 +1,10 @@
 {
-  "name": "Mezquital Conecta",
-  "short_name": "Mezquital Conecta",
-  "start_url": "./",
+  "name": "MezquitalConecta",
+  "short_name": "MezquitalConecta",
+  "description": "Plataforma web universal de comercio local y Trueque 2.0 en el Valle del Mezquital",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#eef5ec",
-  "theme_color": "#164e31",
-  "description": "Del campo a tu comunidad • Valle del Mezquital, Hidalgo (SIGPE 27-AS4698)",
-  "icons": [
-    {
-      "src": "assets/logo-mezquital.png",
-      "sizes": "240x240",
-      "type": "image/png"
-    }
-  ]
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f766e",
+  "icons": []
 }
