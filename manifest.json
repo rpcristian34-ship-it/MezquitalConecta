@@ -1,16 +1,26 @@
 {
-  "name": "MezquitalConecta",
+  "id": "./index.html",
+  "name": "MezquitalConecta · Valle del Mezquital",
   "short_name": "MezquitalConecta",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f3f7f4",
   "theme_color": "#0f766e",
-  "description": "Del campo a tu comunidad · Valle del Mezquital.",
+  "description": "Del campo a tu comunidad · Valle del Mezquital · iOS, Android y PC.",
   "icons": [
     {
       "src": "img/logo.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

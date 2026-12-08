@@ -389,6 +389,7 @@
         "    </div>" +
         '    <div class="prod-actions">' +
         '      <button type="button" class="btn btn-primary" data-open-prod="' + p.id + '">' + t("btnDetailQr") + "</button>" +
+        '      <button type="button" class="btn btn-secondary" data-chat-prod="' + p.id + '" title="' + t("btnChatSeller") + '" aria-label="' + t("btnChatSeller") + '">💬</button>' +
         '      <button type="button" class="btn btn-speaker" data-speak-prod="' + p.id + '" title="' + t("btnReadAloud") + '" aria-label="' + t("btnReadAloud") + '">🔊</button>' +
         '      <a class="btn btn-outline" href="' + (p.mapsUrl || "https://www.google.com/maps") + '" target="_blank" rel="noopener noreferrer">' + t("btnMap") + "</a>" +
         "    </div>" +
@@ -492,14 +493,15 @@
     listEl.innerHTML = chats
       .map(function (c) {
         var otherEmail = c.participants.find(function (p) { return p !== state.user.email.toLowerCase(); }) || c.peerLabel;
-        return '<button type="button" class="room-btn' + (state.activeChatId === c.id ? " active" : "") + '" data-chat-id="' + c.id + '">' + otherEmail + "</button>";
+        var roomTitle = c.peerName ? (c.peerName + " (" + otherEmail + ")") : otherEmail;
+        return '<button type="button" class="room-btn' + (state.activeChatId === c.id ? " active" : "") + '" data-chat-id="' + c.id + '">' + roomTitle + "</button>";
       })
       .join("");
 
     var activeChat = chats.find(function (c) { return c.id === state.activeChatId; }) || chats[0];
     var other = activeChat.participants.find(function (p) { return p !== state.user.email.toLowerCase(); }) || activeChat.peerLabel;
-    titleEl.textContent = other;
-    subEl.textContent = t("chatDefaultSub");
+    titleEl.textContent = activeChat.peerName ? (activeChat.peerName + " · " + other) : other;
+    subEl.textContent = activeChat.productContext || t("chatDefaultSub");
 
     msgsEl.innerHTML = (activeChat.messages || [])
       .map(function (m) {
@@ -564,6 +566,75 @@
     if (tabName === "trueque") initTrueque();
   }
 
+  function chatWithSeller(product) {
+    if (!product) return;
+    if (!state.user) {
+      openAuthModal();
+      return;
+    }
+
+    var me = state.user.email.toLowerCase();
+    var sellerEmail = (product.producerEmail || "").trim().toLowerCase();
+    var sellerName = (product.producer || "").trim();
+
+    if (!sellerEmail || sellerEmail === me) {
+      var manualPeer = window.prompt(t("sellerLabel") + " (email)", sellerEmail && sellerEmail !== me ? sellerEmail : "");
+      if (!manualPeer) return;
+      sellerEmail = manualPeer.trim().toLowerCase();
+      if (sellerEmail.indexOf("@") === -1 || sellerEmail === me) return;
+    }
+
+    var dispName = translateProductText(product.name);
+    var price = state.mode === "wholesale" ? product.wholesale : product.retail;
+    var contextNote =
+      t("productChatPrefix") +
+      " " +
+      dispName +
+      " (" +
+      product.kilos +
+      " · " +
+      formatMXN(price) +
+      " · QR: " +
+      product.qrCode +
+      ")";
+
+    var existing = state.privateChats.find(function (c) {
+      return c.participants && c.participants.indexOf(me) !== -1 && c.participants.indexOf(sellerEmail) !== -1;
+    });
+
+    if (existing) {
+      if (sellerName && !existing.peerName) existing.peerName = sellerName;
+      existing.productContext = contextNote;
+      state.activeChatId = existing.id;
+    } else {
+      var newChat = {
+        id: generateUniqueId("dm"),
+        participants: [me, sellerEmail],
+        peerLabel: sellerEmail,
+        peerName: sellerName || sellerEmail,
+        productId: product.id,
+        productContext: contextNote,
+        messages: [
+          {
+            id: generateUniqueId("msg"),
+            sender: state.user.fullName || state.user.email,
+            text: contextNote,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          }
+        ]
+      };
+      state.privateChats.unshift(newChat);
+      state.activeChatId = newChat.id;
+    }
+
+    saveState(true);
+    if (typeof window.speechSynthesis !== "undefined") {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    document.getElementById("detail-modal").classList.add("hidden");
+    switchTab("chats");
+  }
+
   function openProductDetail(productId) {
     var p = state.products.find(function (item) { return item.id === productId; });
     if (!p) return;
@@ -580,6 +651,7 @@
       '<p class="info-line"><strong>' + t("unitRetail") + ":</strong> " + formatMXN(p.retail) + "</p>" +
       '<p class="info-line"><strong>' + t("unitWholesale") + ":</strong> " + formatMXN(p.wholesale) + "</p>" +
       '<p class="info-line"><strong>' + t("lblPubOrigin") + ":</strong> " + p.origin + "</p>" +
+      '<p class="info-line"><strong>' + t("sellerLabel") + ":</strong> " + (p.producer || t("sellerContactFallback")) + (p.producerEmail ? " (" + p.producerEmail + ")" : "") + "</p>" +
       '<p class="info-line"><strong>' + t("lblPubLocation") + ":</strong> " + p.location + "</p>" +
       (dispDesc ? '<p class="info-line">' + dispDesc + "</p>" : "") +
       '<div class="qr-box">' +
@@ -588,9 +660,10 @@
       '  <span class="hint-text"><strong>' + t("urlLabel") + ":</strong></span>" +
       '  <input type="text" class="share-url-box" readonly value="' + shareUrl + '" />' +
       "</div>" +
-      '<div class="row-gap">' +
+      '<div class="row-gap" style="flex-wrap:wrap;">' +
+      '  <button type="button" class="btn btn-primary flex-1" id="btn-detail-chat-seller">💬 ' + t("btnChatSeller") + "</button>" +
       '  <button type="button" class="btn btn-speaker" id="btn-detail-speak">🔊 ' + t("btnReadAloud") + "</button>" +
-      '  <a class="btn btn-primary flex-1" href="' + (p.mapsUrl || "https://www.google.com/maps") + '" target="_blank" rel="noopener noreferrer">' + t("btnMap") + "</a>" +
+      '  <a class="btn btn-outline" href="' + (p.mapsUrl || "https://www.google.com/maps") + '" target="_blank" rel="noopener noreferrer">' + t("btnMap") + "</a>" +
       '  <button type="button" class="btn btn-secondary" id="btn-print-detail">' + t("btnPrint") + "</button>" +
       "</div>";
 
@@ -605,6 +678,10 @@
         height: 148
       });
     }
+
+    document.getElementById("btn-detail-chat-seller").addEventListener("click", function () {
+      chatWithSeller(p);
+    });
 
     document.getElementById("btn-detail-speak").addEventListener("click", function () {
       speakProductSlowly(p);
@@ -924,6 +1001,14 @@
   });
 
   document.getElementById("catalog-grid").addEventListener("click", function (e) {
+    var chatBtn = e.target.closest("[data-chat-prod]");
+    if (chatBtn) {
+      var chId = chatBtn.getAttribute("data-chat-prod");
+      var chProd = state.products.find(function (item) { return item.id === chId; });
+      if (chProd) chatWithSeller(chProd);
+      return;
+    }
+
     var speakBtn = e.target.closest("[data-speak-prod]");
     if (speakBtn) {
       var spId = speakBtn.getAttribute("data-speak-prod");

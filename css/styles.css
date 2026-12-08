@@ -34,6 +34,8 @@ body {
   color: var(--text);
   line-height: 1.5;
   min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: rgba(15, 118, 110, 0.16);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -608,6 +610,8 @@ body {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
   gap: 6px;
   -webkit-box-align: center;
   -ms-flex-align: center;
@@ -973,5 +977,41 @@ body {
   }
   .carousel-caption h2 {
     font-size: 1.15rem;
+  }
+}
+
+/* Compatibilidad multi-dispositivo: iOS Safari, Android y PC */
+@media (min-width: 1024px) {
+  .main-content {
+    padding-top: 22px;
+  }
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .carousel,
+  .carousel-slide {
+    min-height: 310px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+  .brand-name {
+    font-size: 1.05rem;
+  }
+  .top-controls {
+    width: 100%;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+  }
+  .modal-box {
+    max-height: 92dvh;
+    padding: 14px;
+    border-radius: 14px;
   }
 }

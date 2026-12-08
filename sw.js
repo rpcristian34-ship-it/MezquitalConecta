@@ -1,4 +1,4 @@
-const CACHE_NAME = "mezquitalconecta-v8";
+const CACHE_NAME = "mezquitalconecta-v10";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,11 @@ const STATIC_ASSETS = [
   "./img/logo.png",
   "./img/carousel-1.jpg",
   "./img/carousel-2.jpg",
-  "./img/carousel-3.jpg"
+  "./img/carousel-3.jpg",
+  "./imagenes/logo_xd.JPG",
+  "./imagenes/images.jpeg",
+  "./imagenes/images (1).jpeg",
+  "./imagenes/bfb05d6d425603b47c62e98ad74f40a7.jpg"
 ];
 
 self.addEventListener("install", (event) => {
