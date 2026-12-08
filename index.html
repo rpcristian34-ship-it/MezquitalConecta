@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MezquitalConecta" />
+  <meta name="format-detection" content="telephone=no,address=no,email=no" />
+  <link rel="apple-touch-icon" href="img/logo.png" />
+  <title>MezquitalConecta · Valle del Mezquital</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+  <!-- Modal obligatorio de Cookies y Normas Comunitarias -->
+  <div id="terms-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="terms-title"></h2>
+      </div>
+      <div class="modal-body">
+        <p id="terms-cookies" class="info-line"></p>
+        <p id="terms-conduct" class="info-line"></p>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-cookies" />
+          <span id="lbl-chk-cookies"></span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-conduct" />
+          <span id="lbl-chk-conduct"></span>
+        </label>
+        <p id="terms-error" class="error-text hidden"></p>
+        <div class="modal-actions">
+          <button type="button" id="btn-accept-terms" class="btn btn-primary full-w"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Inicio de Sesión / Registro con Cuenta Google + Ubicación Google Maps -->
+  <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h2 id="auth-title"></h2>
+        <button type="button" id="btn-close-auth" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-step">
+          <p id="auth-google-hint" class="info-line"></p>
+          <button type="button" id="btn-google-signin" class="btn btn-google full-w">
+            <span class="g-mark">G</span>
+            <span id="txt-google-signin"></span>
+          </button>
+          <p id="auth-email-status" class="status-pill hidden"></p>
+        </div>
+
+        <form id="profile-form" class="form-grid">
+          <div class="field">
+            <label for="inp-fullname" id="lbl-fullname"></label>
+            <input type="text" id="inp-fullname" class="ctrl" required />
+          </div>
+
+          <div class="field">
+            <label for="inp-email" id="lbl-email"></label>
+            <input type="email" id="inp-email" class="ctrl" placeholder="tucorreo@gmail.com" required />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="inp-password" id="lbl-password">Contraseña segura</label>
+              <input type="password" id="inp-password" class="ctrl" minlength="8" placeholder="Mín. 8 caracteres, mayúscula, número y símbolo" required />
+              <div id="pwd-strength-box" class="pwd-strength-wrap">
+                <div class="pwd-meter-bar"><div id="pwd-meter-fill" class="pwd-meter-fill"></div></div>
+                <small id="pwd-strength-text" class="hint-text">Nivel de seguridad: pendiente</small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inp-password-confirm" id="lbl-password-confirm">Confirmar contraseña</label>
+              <input type="password" id="inp-password-confirm" class="ctrl" minlength="8" placeholder="Repite tu contraseña" required />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="inp-origin" id="lbl-origin"></label>
+              <input type="text" id="inp-origin" class="ctrl" required />
+            </div>
+            <div class="field">
+              <label for="inp-cp" id="lbl-cp"></label>
+              <input type="text" id="inp-cp" class="ctrl" maxlength="10" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inp-street" id="lbl-street"></label>
+            <input type="text" id="inp-street" class="ctrl" required />
+          </div>
+
+          <div class="field">
+            <label for="inp-location" id="lbl-location"></label>
+            <div class="loc-row">
+              <input type="text" id="inp-location" class="ctrl flex-1" required />
+              <button type="button" id="btn-maps-locate" class="btn btn-secondary"></button>
+            </div>
+            <small id="maps-help" class="hint-text"></small>
+          </div>
+
+          <p id="auth-error" class="error-text hidden"></p>
+
+          <div class="modal-actions">
+            <button type="submit" id="btn-save-profile" class="btn btn-primary full-w"></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado Principal con Logo Oficial -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <img src="img/logo.png" alt="MezquitalConecta" class="brand-logo" />
+        <div>
+          <span class="brand-name">MezquitalConecta</span>
+          <p id="ui-subtitle" class="brand-sub"></p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <select id="lang-select" class="ctrl ctrl-sm" aria-label="Idioma / Language">
+          <option value="es">Español</option>
+          <option value="hnahnu">Hñähñu</option>
+          <option value="nanu">Nañu</option>
+          <option value="nahuatl">Náhuatl</option>
+        </select>
+
+        <div class="seg-group" role="group">
+          <button type="button" id="btn-mode-retail" class="seg-btn active" data-mode="retail"></button>
+          <button type="button" id="btn-mode-wholesale" class="seg-btn" data-mode="wholesale"></button>
+        </div>
+
+        <button type="button" id="btn-open-auth" class="btn btn-light btn-sm"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación de Secciones -->
+  <nav class="subnav">
+    <div class="wrap subnav-inner">
+      <button type="button" class="nav-tab active" data-tab="catalog" id="tab-catalog"></button>
+      <button type="button" class="nav-tab" data-tab="publish" id="tab-publish"></button>
+      <button type="button" class="nav-tab" data-tab="trueque" id="tab-trueque"></button>
+      <button type="button" class="nav-tab" data-tab="chats" id="tab-chats"></button>
+      <button type="button" class="nav-tab" data-tab="profile" id="tab-profile"></button>
+    </div>
+  </nav>
+
+  <main class="wrap main-content">
+    <!-- Carrusel de Zonas Agrícolas y Campos -->
+    <section class="carousel" id="agri-carousel" aria-label="Zonas agrícolas">
+      <div id="carousel-slides" class="carousel-slides"></div>
+      <button type="button" id="carousel-prev" class="carousel-arrow prev" aria-label="Prev">&#10094;</button>
+      <button type="button" id="carousel-next" class="carousel-arrow next" aria-label="Next">&#10095;</button>
+      <div id="carousel-dots" class="carousel-dots"></div>
+    </section>
+
+    <!-- SECCIÓN 1: CATÁLOGO -->
+    <section id="view-catalog" class="view-section active">
+      <div class="card filter-card">
+        <div class="search-row">
+          <input type="search" id="search-input" class="ctrl flex-1" />
+          <button type="button" id="btn-voice" class="btn btn-secondary"></button>
+        </div>
+        <div id="cat-chips" class="chips-row">
+          <button type="button" class="chip active" data-cat="todos" id="chip-all"></button>
+          <button type="button" class="chip" data-cat="campo" id="chip-campo"></button>
+          <button type="button" class="chip" data-cat="lacteos" id="chip-lacteos"></button>
+          <button type="button" class="chip" data-cat="artesanias" id="chip-artesanias"></button>
+          <button type="button" class="chip" data-cat="servicios" id="chip-servicios"></button>
+        </div>
+      </div>
+
+      <div class="section-top">
+        <h2 id="sec-catalog-title"></h2>
+        <span id="catalog-badge" class="badge"></span>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 2: PUBLICAR PRODUCTO -->
+    <section id="view-publish" class="view-section hidden">
+      <div class="card">
+        <div class="section-top">
+          <h2 id="sec-publish-title"></h2>
+          <span class="badge badge-amber" id="publish-storage-note"></span>
+        </div>
+
+        <form id="publish-form" class="form-grid">
+          <div class="field-row-2">
+            <div class="field">
+              <label for="pub-name" id="lbl-pub-name"></label>
+              <input type="text" id="pub-name" class="ctrl" required />
+            </div>
+            <div class="field">
+              <label for="pub-cat" id="lbl-pub-cat"></label>
+              <select id="pub-cat" class="ctrl">
+                <option value="campo" id="opt-cat-campo"></option>
+                <option value="lacteos" id="opt-cat-lacteos"></option>
+                <option value="artesanias" id="opt-cat-artesanias"></option>
+                <option value="servicios" id="opt-cat-servicios"></option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row-3">
+            <div class="field">
+              <label for="pub-kilos" id="lbl-pub-kilos"></label>
+              <input type="text" id="pub-kilos" class="ctrl" required />
+            </div>
+            <div class="field">
+              <label for="pub-retail" id="lbl-pub-retail"></label>
+              <input type="number" id="pub-retail" class="ctrl" min="1" step="0.5" required />
+            </div>
+            <div class="field">
+              <label for="pub-wholesale" id="lbl-pub-wholesale"></label>
+              <input type="number" id="pub-wholesale" class="ctrl" min="1" step="0.5" required />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="pub-origin" id="lbl-pub-origin"></label>
+              <input type="text" id="pub-origin" class="ctrl" required />
+            </div>
+            <div class="field">
+              <label for="pub-location" id="lbl-pub-location"></label>
+              <div class="loc-row">
+                <input type="text" id="pub-location" class="ctrl flex-1" required />
+                <button type="button" id="btn-pub-maps" class="btn btn-secondary btn-sm"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pub-photo" id="lbl-pub-photo"></label>
+            <input type="file" id="pub-photo" class="ctrl" accept="image/*" />
+            <small id="pub-photo-note" class="hint-text"></small>
+            <div id="pub-preview-wrap" class="preview-wrap hidden">
+              <img id="pub-preview-img" alt="Preview" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pub-desc" id="lbl-pub-desc"></label>
+            <textarea id="pub-desc" class="ctrl" rows="2"></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="pub-accept-trueque" />
+            <span id="lbl-pub-trueque"></span>
+          </label>
+
+          <p id="publish-msg" class="status-pill hidden"></p>
+
+          <div class="modal-actions">
+            <button type="submit" id="btn-submit-product" class="btn btn-primary"></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TRUEQUE -->
+    <section id="view-trueque" class="view-section hidden">
+      <div class="card">
+        <div class="section-top">
+          <h2 id="sec-trueque-title"></h2>
+          <span class="badge badge-amber" id="trueque-badge"></span>
+        </div>
+        <p id="trueque-desc" class="info-line"></p>
+
+        <div class="field-row-3">
+          <div class="field">
+            <label for="trq-offer" id="lbl-trq-offer"></label>
+            <select id="trq-offer" class="ctrl"></select>
+          </div>
+          <div class="field">
+            <label for="trq-qty" id="lbl-trq-qty"></label>
+            <input type="number" id="trq-qty" class="ctrl" min="0.5" step="0.5" value="1" />
+          </div>
+          <div class="field">
+            <label for="trq-want" id="lbl-trq-want"></label>
+            <select id="trq-want" class="ctrl"></select>
+          </div>
+        </div>
+
+        <div id="trq-output" class="trueque-output"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CHATS PERSONALES -->
+    <section id="view-chats" class="view-section hidden">
+      <div class="card chat-layout">
+        <div class="chat-sidebar">
+          <h3 id="chat-rooms-title"></h3>
+          <button type="button" id="btn-new-dm" class="btn btn-primary btn-sm full-w" style="margin-top:8px;"></button>
+          <div id="chat-rooms-list" class="rooms-list"></div>
+        </div>
+
+        <div class="chat-main">
+          <div class="chat-header">
+            <div>
+              <h3 id="chat-active-title"></h3>
+              <p id="chat-active-sub" class="hint-text"></p>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <form id="chat-form" class="chat-form">
+            <input type="text" id="chat-input" class="ctrl flex-1" required />
+            <button type="submit" id="btn-chat-send" class="btn btn-primary"></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: PERFIL -->
+    <section id="view-profile" class="view-section hidden">
+      <div class="card" id="profile-card-content"></div>
+    </section>
+  </main>
+
+  <!-- Modal de Detalle de Producto, QR Único, Lectura por Voz y URL Única -->
+  <div id="detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h2 id="detail-title"></h2>
+        <button type="button" id="btn-close-detail" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación de Cerrar Sesión -->
+  <div id="logout-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal-box modal-sm">
+      <div class="modal-head">
+        <h2 id="logout-title"></h2>
+      </div>
+      <div class="modal-body">
+        <p id="logout-question" class="info-line"></p>
+        <div class="modal-actions row-gap">
+          <button type="button" id="btn-cancel-logout" class="btn btn-secondary flex-1"></button>
+          <button type="button" id="btn-confirm-logout" class="btn btn-danger flex-1"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span id="footer-brand"></span>
+      <span id="footer-sync"></span>
+    </div>
+  </footer>
+
+  <script>
+    window.MEZQUITAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAxYx9Dohk1tQ0kLf5FgPwQMe7JKYMGgGk",
+      authDomain: "mezquitalconecta.firebaseapp.com",
+      projectId: "mezquitalconecta",
+      storageBucket: "mezquitalconecta.appspot.com",
+      messagingSenderId: "318120807147",
+      appId: "1:318120807147:web:MGViZDI0YmUtZmQwOC00ZmExLWlyZDktMWI3NTM5ZTU2MWMw"
+    };
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="js/data.js"></script>
+  <script src="db/firestore-adapter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
