@@ -1,9 +1,0 @@
-{
-  "name": "MezquitalConecta",
-  "short_name": "MezquitalConecta",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#f3f7f4",
-  "theme_color": "#0f766e",
-  "description": "Comercio local, campos agrícolas y Trueque en el Valle del Mezquital."
-}
