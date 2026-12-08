@@ -1,10 +1,10 @@
 {
   "name": "MezquitalConecta",
   "short_name": "MezquitalConecta",
-  "description": "Plataforma web universal de comercio local y Trueque 2.0 en el Valle del Mezquital",
+  "description": "Plataforma web universal de comercio local, zonas agrícolas y Trueque 2.0 en el Valle del Mezquital",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f7f6",
+  "background_color": "#f3f7f4",
   "theme_color": "#0f766e",
   "icons": []
 }

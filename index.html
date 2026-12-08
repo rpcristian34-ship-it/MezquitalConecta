@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="description" content="MezquitalConecta - Plataforma web universal de comercio local, trueque 2.0 y productores del Valle del Mezquital." />
-  <title>MezquitalConecta | Comercio Local y Trueque 2.0</title>
+  <meta name="description" content="MezquitalConecta - Plataforma web universal de comercio local, zonas agrícolas, Trueque 2.0 y productores del Valle del Mezquital." />
+  <title>MezquitalConecta | Comercio Local, Campo y Trueque 2.0</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
@@ -19,7 +19,7 @@
         <span class="brand-badge">MC</span>
         <div>
           <h1 id="app-title">MezquitalConecta</h1>
-          <p id="app-subtitle" class="subtitle">Valle del Mezquital · Acceso Público Universal</p>
+          <p id="app-subtitle" class="subtitle">Valle del Mezquital · Comercio Local y Campo Vivo</p>
         </div>
       </div>
 
@@ -39,7 +39,15 @@
     </div>
   </header>
 
-  <main class="container main-content">
+  <main class="container">
+    <!-- Carrusel de Zonas Agrícolas, Campos y Slogans -->
+    <section class="hero-carousel" aria-label="Galería de zonas agrícolas del Valle del Mezquital">
+      <div class="carousel-track" id="carousel-track"></div>
+      <button type="button" class="carousel-nav-btn carousel-prev" id="carousel-prev" aria-label="Imagen anterior">&#10094;</button>
+      <button type="button" class="carousel-nav-btn carousel-next" id="carousel-next" aria-label="Imagen siguiente">&#10095;</button>
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </section>
+
     <!-- Banner de estado universal -->
     <section class="status-banner" aria-live="polite">
       <span class="status-dot"></span>
@@ -47,13 +55,13 @@
     </section>
 
     <!-- Buscador y filtros -->
-    <section class="card search-section">
+    <section class="card">
       <div class="search-row">
         <input
           type="search"
           id="search-input"
           class="text-input"
-          placeholder="Buscar producto, productor o comunidad (ej. miel, artesanía, Ixmiquilpan, Progreso)..."
+          placeholder="Buscar producto, productor o comunidad (ej. miel, maíz, queso, Ixmiquilpan, Progreso)..."
           aria-label="Buscar productos"
         />
         <button type="button" id="btn-voice" class="btn btn-secondary" title="Búsqueda por voz">
@@ -79,12 +87,12 @@
     </section>
 
     <!-- Calculadora Trueque 2.0 -->
-    <section class="card trueque-section" aria-labelledby="trueque-heading">
+    <section class="card" aria-labelledby="trueque-heading">
       <div class="section-header">
         <h2 id="trueque-heading">Calculadora Trueque 2.0</h2>
         <span class="tag-info">Equivalencia Justa</span>
       </div>
-      <p class="helper-text">Calcula equivalencias directas entre productos locales sin depender de intermediarios.</p>
+      <p class="helper-text">Calcula equivalencias directas entre cosechas, alimentos y artesanías locales sin intermediarios.</p>
 
       <div class="trueque-grid">
         <div class="field-group">
@@ -116,14 +124,14 @@
         <h3 id="modal-title">Detalle del Producto</h3>
         <button type="button" id="btn-close-modal" class="btn-close" aria-label="Cerrar">✕</button>
       </div>
-      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-body"></div>
     </div>
   </div>
 
   <footer class="app-footer">
     <div class="container">
-      <p>MezquitalConecta · Versión Web Universal (HTML5 / CSS3 / JS Vanilla sin bloqueos de sesión)</p>
-      <p class="footer-note">Listo para despliegue en GitHub Pages / Hosting Estático y conexión a Base de Datos.</p>
+      <p>MezquitalConecta · Del campo de nuestra tierra directo a tus manos</p>
+      <p class="footer-note">Proyecto Web Universal organizado en archivos · Listo para GitHub Pages y Base de Datos.</p>
     </div>
   </footer>
 

@@ -1,18 +1,23 @@
 (function () {
   "use strict";
 
-  // Estado global seguro (sin exigir autenticación ni cookies bloqueadas)
+  var slides = Array.isArray(window.MEZQUITAL_CAROUSEL_SLIDES) ? window.MEZQUITAL_CAROUSEL_SLIDES : [];
+  var products = Array.isArray(window.MEZQUITAL_PRODUCTS) ? window.MEZQUITAL_PRODUCTS : [];
+  var translations = window.MEZQUITAL_TRANSLATIONS || {};
+
   var state = {
     lang: "es",
     mode: "retail",
     category: "todos",
-    search: ""
+    search: "",
+    slideIndex: 0
   };
 
-  var products = Array.isArray(window.MEZQUITAL_PRODUCTS) ? window.MEZQUITAL_PRODUCTS : [];
-  var translations = window.MEZQUITAL_TRANSLATIONS || {};
+  var carouselTrack = document.getElementById("carousel-track");
+  var carouselDots = document.getElementById("carousel-dots");
+  var btnPrev = document.getElementById("carousel-prev");
+  var btnNext = document.getElementById("carousel-next");
 
-  // Referencias DOM
   var langSelect = document.getElementById("lang-select");
   var btnRetail = document.getElementById("btn-retail");
   var btnWholesale = document.getElementById("btn-wholesale");
@@ -44,6 +49,54 @@
   function formatMXN(value) {
     return "$" + Number(value).toFixed(2) + " MXN";
   }
+
+  function renderCarousel() {
+    if (!slides.length) return;
+    var slidesHTML = "";
+    var dotsHTML = "";
+    for (var i = 0; i < slides.length; i++) {
+      var s = slides[i];
+      var isActive = i === state.slideIndex;
+      slidesHTML +=
+        '<div class="carousel-slide' + (isActive ? " active" : "") + '" style="background-image:' + s.bg + ';">' +
+        '  <div class="carousel-overlay"></div>' +
+        '  <div class="carousel-content">' +
+        '    <span class="carousel-tag">' + escapeHTML(s.tag) + "</span>" +
+        '    <h2 class="carousel-slogan">' + escapeHTML(s.slogan) + "</h2>" +
+        '    <p class="carousel-desc">' + escapeHTML(s.description) + "</p>" +
+        "  </div>" +
+        "</div>";
+
+      dotsHTML +=
+        '<button type="button" class="carousel-dot' + (isActive ? " active" : "") + '" data-slide="' + i + '" aria-label="Diapositiva ' + (i + 1) + '"></button>';
+    }
+    carouselTrack.innerHTML = slidesHTML;
+    carouselDots.innerHTML = dotsHTML;
+  }
+
+  function goToSlide(index) {
+    if (!slides.length) return;
+    state.slideIndex = (index + slides.length) % slides.length;
+    renderCarousel();
+  }
+
+  btnPrev.addEventListener("click", function () {
+    goToSlide(state.slideIndex - 1);
+  });
+
+  btnNext.addEventListener("click", function () {
+    goToSlide(state.slideIndex + 1);
+  });
+
+  carouselDots.addEventListener("click", function (e) {
+    var dot = e.target.closest("[data-slide]");
+    if (!dot) return;
+    goToSlide(parseInt(dot.getAttribute("data-slide"), 10));
+  });
+
+  setInterval(function () {
+    goToSlide(state.slideIndex + 1);
+  }, 6000);
 
   function updateLanguageUI() {
     var t = translations[state.lang] || translations.es;
@@ -86,28 +139,30 @@
       var activePrice = state.mode === "wholesale" ? item.wholesalePrice : item.retailPrice;
       var subNote =
         state.mode === "wholesale"
-          ? "Precio mayoreo (mínimo " + item.minWholesale + " unidades)"
-          : "Precio menudeo · Mayoreo: " + formatMXN(item.wholesalePrice);
+          ? "Mayoreo (mín. " + item.minWholesale + " unidades)"
+          : "Menudeo · Mayoreo: " + formatMXN(item.wholesalePrice);
 
       html +=
         '<article class="product-card">' +
-        '  <div>' +
-        '    <div class="product-top">' +
-        '      <span class="product-emoji" aria-hidden="true">' + escapeHTML(item.emoji) + "</span>" +
-        '      <span class="product-cat">' + escapeHTML(item.categoryLabel) + "</span>" +
-        "    </div>" +
-        '    <h3 class="product-title">' + escapeHTML(item.name) + "</h3>" +
-        '    <p class="product-meta"><strong>' + escapeHTML(item.producer) + "</strong> · " + escapeHTML(item.community) + "</p>" +
-        '    <p class="product-desc">' + escapeHTML(item.description) + "</p>" +
+        '  <div class="product-banner" style="background-image:' + item.bannerBg + ';">' +
+        '    <span class="product-emoji" aria-hidden="true">' + escapeHTML(item.emoji) + "</span>" +
+        '    <span class="product-cat">' + escapeHTML(item.categoryLabel) + "</span>" +
         "  </div>" +
-        '  <div>' +
-        '    <div class="product-price-box">' +
-        '      <div class="price-main">' + formatMXN(activePrice) + "</div>" +
-        '      <div class="price-sub">' + escapeHTML(item.unit) + " · " + escapeHTML(subNote) + "</div>" +
+        '  <div class="product-body">' +
+        "    <div>" +
+        '      <h3 class="product-title">' + escapeHTML(item.name) + "</h3>" +
+        '      <p class="product-meta"><strong>' + escapeHTML(item.producer) + "</strong> · " + escapeHTML(item.community) + "</p>" +
+        '      <p class="product-desc">' + escapeHTML(item.description) + "</p>" +
         "    </div>" +
-        '    <div class="product-actions">' +
-        '      <button type="button" class="btn btn-primary" data-detail-id="' + escapeHTML(item.id) + '">Ficha y QR</button>' +
-        '      <a class="btn btn-outline" href="' + escapeHTML(item.mapsQuery) + '" target="_blank" rel="noopener noreferrer">Mapa</a>' +
+        "    <div>" +
+        '      <div class="product-price-box">' +
+        '        <div class="price-main">' + formatMXN(activePrice) + "</div>" +
+        '        <div class="price-sub">' + escapeHTML(item.unit) + " · " + escapeHTML(subNote) + "</div>" +
+        "      </div>" +
+        '      <div class="product-actions">' +
+        '        <button type="button" class="btn btn-primary" data-detail-id="' + escapeHTML(item.id) + '">Ficha y QR</button>' +
+        '        <a class="btn btn-outline" href="' + escapeHTML(item.mapsQuery) + '" target="_blank" rel="noopener noreferrer">Mapa</a>' +
+        "      </div>" +
         "    </div>" +
         "  </div>" +
         "</article>";
@@ -151,7 +206,6 @@
 
     var offerProd = products.find(function (p) { return p.id === offerId; });
     var reqProd = products.find(function (p) { return p.id === requestId; });
-
     if (!offerProd || !reqProd) return;
 
     var totalValue = offerProd.retailPrice * qty;
@@ -189,7 +243,6 @@
     detailModal.classList.add("hidden");
   }
 
-  // Eventos
   langSelect.addEventListener("change", function (e) {
     state.lang = e.target.value;
     updateLanguageUI();
@@ -241,7 +294,6 @@
   requestItemSelect.addEventListener("change", calculateTrueque);
   offerQtyInput.addEventListener("input", calculateTrueque);
 
-  // Reconocimiento de voz con fallback seguro para navegadores que no lo soportan (ej. Firefox / algunos WebViews)
   btnVoice.addEventListener("click", function () {
     var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
@@ -268,7 +320,6 @@
     recognition.start();
   });
 
-  // Limpieza preventiva de Service Workers antiguos que puedan cachear versiones rotas
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistrations().then(function (regs) {
       for (var i = 0; i < regs.length; i++) {
@@ -277,7 +328,7 @@
     }).catch(function () {});
   }
 
-  // Inicialización
+  renderCarousel();
   updateLanguageUI();
   renderCatalog();
   populateTruequeSelects();
