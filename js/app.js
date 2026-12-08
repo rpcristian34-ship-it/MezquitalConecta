@@ -17,6 +17,7 @@
     user: null,
     registeredEmails: [],
     products: [],
+    deletedProductIds: [],
     privateChats: [],
     activeChatId: "",
     pendingPhotoDataUrl: ""
@@ -67,22 +68,69 @@
 
   var productsUnsubscribe = null;
 
+  var pendingSharedProdId = "";
+  var openedSharedProdId = "";
+
+  function isDeletedProductId(prodId) {
+    if (!prodId || !Array.isArray(state.deletedProductIds)) return false;
+    return state.deletedProductIds.indexOf(String(prodId)) !== -1;
+  }
+
+  function markProductDeletedGlobally(prodId) {
+    if (!prodId) return;
+    var sid = String(prodId);
+    if (!Array.isArray(state.deletedProductIds)) {
+      state.deletedProductIds = [];
+    }
+    if (state.deletedProductIds.indexOf(sid) === -1) {
+      state.deletedProductIds.push(sid);
+    }
+    state.products = state.products.filter(function (item) {
+      return item && String(item.id) !== sid;
+    });
+    try {
+      localStorage.removeItem("pending_product_" + sid);
+    } catch (e) {}
+    removeCloudProduct(sid);
+    saveState(true);
+  }
+
   function applyRemoteProductsList(remoteProducts) {
     if (!Array.isArray(remoteProducts)) return;
+    var remoteIds = {};
     var byId = {};
     remoteProducts.forEach(function (rp) {
-      if (rp && rp.id) byId[rp.id] = rp;
-    });
-    state.products.forEach(function (lp) {
-      if (lp && lp.id && !byId[lp.id] && String(lp.id).indexOf("prod-") === 0) {
-        byId[lp.id] = lp;
+      if (!rp || !rp.id) return;
+      var rid = String(rp.id);
+      remoteIds[rid] = true;
+      if (isDeletedProductId(rid)) {
+        removeCloudProduct(rid);
+        return;
       }
+      byId[rid] = rp;
     });
+
+    if (Array.isArray(state.deletedProductIds)) {
+      state.deletedProductIds = state.deletedProductIds.filter(function (did) {
+        return Boolean(remoteIds[String(did)]);
+      });
+    }
+
     state.products = Object.keys(byId).map(function (k) { return byId[k]; });
     saveState(false);
     renderCatalog();
     initTrueque();
     renderProfile();
+
+    if (pendingSharedProdId && openedSharedProdId !== pendingSharedProdId) {
+      var foundShared = state.products.find(function (p) {
+        return String(p.id) === String(pendingSharedProdId) || String(p.qrCode) === String(pendingSharedProdId);
+      });
+      if (foundShared) {
+        openedSharedProdId = String(pendingSharedProdId);
+        openProductDetail(foundShared.id);
+      }
+    }
   }
 
   function hydrateFromCloud() {
@@ -287,8 +335,27 @@
   }
 
   function buildProductShareUrl(productId) {
-    var base = window.location.href.split("#")[0].split("?")[0];
-    return base + "?producto=" + encodeURIComponent(productId);
+    var cleanOrigin = window.location.origin || "https://rpcristian34-ship-it.github.io";
+    var cleanPath = window.location.pathname || "/MezquitalConecta/";
+    if (cleanPath.indexOf("/MezquitalConecta") === -1 && cleanOrigin.indexOf("github.io") !== -1) {
+      cleanPath = "/MezquitalConecta/";
+    }
+    return cleanOrigin + cleanPath + "?producto=" + encodeURIComponent(productId);
+  }
+
+  function generateUniqueQrCodeForProduct(productId) {
+    var existingCodes = {};
+    state.products.forEach(function (p) {
+      if (p && p.qrCode) existingCodes[String(p.qrCode).toUpperCase()] = true;
+    });
+    var attempt = 0;
+    var candidate = "";
+    do {
+      var suffix = Math.random().toString(36).substring(2, 6).toUpperCase() + (attempt > 0 ? String(attempt) : "");
+      candidate = "MC-" + Date.now().toString(36).toUpperCase() + "-" + suffix;
+      attempt++;
+    } while (existingCodes[candidate]);
+    return candidate;
   }
 
   // Lectura pausada en voz alta del producto (accesibilidad / personas que no leen o discapacidad visual)
@@ -800,9 +867,7 @@
 
     if (!window.confirm(t("confirmDeletePost"))) return;
 
-    state.products = state.products.filter(function (item) { return item.id !== productId; });
-    removeCloudProduct(productId);
-    saveState(true);
+    markProductDeletedGlobally(productId);
 
     var detailModal = document.getElementById("detail-modal");
     if (detailModal && !detailModal.classList.contains("hidden")) {
@@ -975,8 +1040,13 @@
     var p = state.products.find(function (item) { return item.id === productId; });
     if (!p) return;
 
-    var shareUrl = buildProductShareUrl(p.id);
-    var qrPayload = p.qrCode + "|" + shareUrl;
+    var shareUrl = p.qrUrl || buildProductShareUrl(p.id);
+    if (!p.qrUrl) {
+      p.qrUrl = shareUrl;
+      pushCloudProduct(p);
+      saveState(false);
+    }
+    var qrPayload = shareUrl;
     var dispName = translateProductText(p.name);
     var dispDesc = translateProductText(p.desc);
 
@@ -1352,11 +1422,13 @@
     var acceptTrueque = document.getElementById("pub-accept-trueque").checked;
 
     var newId = generateUniqueId("prod");
-    var newQr = "QR-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+    var newQr = generateUniqueQrCodeForProduct(newId);
+    var newQrUrl = buildProductShareUrl(newId);
 
     var newProduct = {
       id: newId,
       qrCode: newQr,
+      qrUrl: newQrUrl,
       name: name,
       category: category,
       kilos: kilos,
@@ -1501,6 +1573,7 @@
   var params = new URLSearchParams(window.location.search);
   var sharedProdId = params.get("producto");
   if (sharedProdId) {
+    pendingSharedProdId = sharedProdId;
     openProductDetail(sharedProdId);
   }
 

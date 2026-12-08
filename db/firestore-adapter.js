@@ -119,8 +119,12 @@
             ? window.firebase.firestore.FieldValue.serverTimestamp()
             : new Date().toISOString();
 
+        var canonicalQrUrl = product.qrUrl || ("https://rpcristian34-ship-it.github.io/MezquitalConecta/?producto=" + encodeURIComponent(productId));
+        var canonicalQrCode = product.qrCode || ("MC-" + String(productId).toUpperCase());
         var productToSave = Object.assign({}, product, {
           id: productId,
+          qrCode: canonicalQrCode,
+          qrUrl: canonicalQrUrl,
           imageUrl: finalImageUrl,
           imagen: finalImageUrl,
           updatedAt: serverTs

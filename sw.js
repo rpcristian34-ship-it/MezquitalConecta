@@ -1,4 +1,4 @@
-const CACHE_NAME = "mezquitalconecta-v20";
+const CACHE_NAME = "mezquitalconecta-v21";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const STATIC_ASSETS = [
   "./js/data.js",
   "./db/firestore-adapter.js",
   "./js/app.js",
+  "./img/logo-mezquitalconecta.png",
   "./img/logo.png",
   "./img/carousel-1.jpg",
   "./img/carousel-2.jpg",
