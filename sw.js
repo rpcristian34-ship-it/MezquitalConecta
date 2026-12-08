@@ -1,4 +1,4 @@
-const CACHE_NAME = "mezquitalconecta-v16";
+const CACHE_NAME = "mezquitalconecta-v18";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

@@ -65,21 +65,37 @@
     } catch (e) {}
   }
 
+  var productsUnsubscribe = null;
+
+  function applyRemoteProductsList(remoteProducts) {
+    if (!Array.isArray(remoteProducts)) return;
+    var byId = {};
+    remoteProducts.forEach(function (rp) {
+      if (rp && rp.id) byId[rp.id] = rp;
+    });
+    state.products.forEach(function (lp) {
+      if (lp && lp.id && !byId[lp.id] && String(lp.id).indexOf("prod-") === 0) {
+        byId[lp.id] = lp;
+      }
+    });
+    state.products = Object.keys(byId).map(function (k) { return byId[k]; });
+    saveState(false);
+    renderCatalog();
+    initTrueque();
+    renderProfile();
+  }
+
   function hydrateFromCloud() {
     if (!cloudDb || !cloudDb.isConfigured()) return;
     syncPendingProducts();
+    if (!productsUnsubscribe && typeof cloudDb.subscribeProducts === "function") {
+      productsUnsubscribe = cloudDb.subscribeProducts(function (remoteProducts) {
+        applyRemoteProductsList(remoteProducts);
+      });
+    }
     cloudDb.fetchProducts().then(function (remoteProducts) {
       if (Array.isArray(remoteProducts) && remoteProducts.length) {
-        var byId = {};
-        remoteProducts.forEach(function (rp) { byId[rp.id] = rp; });
-        state.products.forEach(function (lp) {
-          if (!byId[lp.id]) byId[lp.id] = lp;
-        });
-        state.products = Object.keys(byId).map(function (k) { return byId[k]; });
-        saveState(false);
-        renderCatalog();
-        initTrueque();
-        renderProfile();
+        applyRemoteProductsList(remoteProducts);
       }
     });
 
@@ -1480,6 +1496,7 @@
   }
 
   renderAll();
+  hydrateFromCloud();
 
   var params = new URLSearchParams(window.location.search);
   var sharedProdId = params.get("producto");

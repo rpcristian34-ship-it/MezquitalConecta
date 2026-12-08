@@ -170,6 +170,36 @@
         });
     }
 
+    function subscribeProducts(onUpdate) {
+      var firestore = init();
+      if (!firestore || typeof onUpdate !== "function") return null;
+      try {
+        return firestore.collection("productos").onSnapshot(
+          function (snap) {
+            var items = [];
+            snap.forEach(function (doc) {
+              var data = doc.data() || {};
+              var resolvedUrl = data.imageUrl || data.imagen || data.thumbDataUrl || "";
+              items.push(
+                Object.assign({}, data, {
+                  id: doc.id,
+                  imageUrl: resolvedUrl,
+                  imagen: resolvedUrl
+                })
+              );
+            });
+            onUpdate(items);
+          },
+          function (err) {
+            console.error("Error en escucha en tiempo real de productos:", err);
+          }
+        );
+      } catch (e) {
+        console.error("No se pudo iniciar onSnapshot en productos:", e);
+        return null;
+      }
+    }
+
     function fetchProducts() {
       var firestore = init();
       if (!firestore) return Promise.resolve(null);
@@ -226,6 +256,7 @@
       deleteProduct: deleteProduct,
       upsertChat: upsertChat,
       fetchProducts: fetchProducts,
+      subscribeProducts: subscribeProducts,
       fetchUserChats: fetchUserChats
     };
   }
