@@ -2,140 +2,121 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="description" content="MezquitalConecta - Plataforma web universal de comercio local, zonas agrícolas, Trueque 2.0 y productores del Valle del Mezquital." />
-  <title>MezquitalConecta | Comercio Local, Campo y Trueque 2.0</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./css/styles.css" />
+  <meta name="description" content="MezquitalConecta · Plataforma comunitaria de comercio local, Trueque 2.0 y zonas agrícolas del Valle del Mezquital." />
+  <title>MezquitalConecta · Valle del Mezquital</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
-  <header class="app-header">
-    <div class="container header-inner">
+  <header class="topbar">
+    <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-badge">MC</span>
+        <div class="brand-logo">MC</div>
         <div>
-          <h1 id="app-title">MezquitalConecta</h1>
-          <p id="app-subtitle" class="subtitle">Valle del Mezquital · Comercio Local y Campo Vivo</p>
+          <h1 id="t-brand">MezquitalConecta</h1>
+          <p id="t-tagline" class="tagline">Valle del Mezquital · Comercio Justo y Trueque 2.0</p>
         </div>
       </div>
 
-      <div class="header-controls">
-        <label for="lang-select" class="sr-only">Idioma</label>
-        <select id="lang-select" class="control-select" aria-label="Seleccionar idioma">
+      <div class="controls">
+        <select id="lang-select" class="select-ctrl" aria-label="Idioma">
           <option value="es">Español</option>
-          <option value="oto">Hñähñu / Ñäñho</option>
-          <option value="nah">Náhuatl</option>
+          <option value="hnahnu">Hñähñu</option>
+          <option value="nanu">Nañu</option>
+          <option value="nahuatl">Náhuatl</option>
         </select>
 
-        <div class="mode-switch" role="group" aria-label="Modo de compra">
-          <button type="button" id="btn-retail" class="mode-btn active" data-mode="retail">Menudeo</button>
-          <button type="button" id="btn-wholesale" class="mode-btn" data-mode="wholesale">Mayoreo</button>
+        <div class="mode-toggle" role="group" aria-label="Modo de compra">
+          <button type="button" id="mode-retail" class="mode-btn active" data-mode="retail">Menudeo</button>
+          <button type="button" id="mode-wholesale" class="mode-btn" data-mode="wholesale">Mayoreo</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Carrusel de Zonas Agrícolas, Campos y Slogans -->
-    <section class="hero-carousel" aria-label="Galería de zonas agrícolas del Valle del Mezquital">
-      <div class="carousel-track" id="carousel-track"></div>
-      <button type="button" class="carousel-nav-btn carousel-prev" id="carousel-prev" aria-label="Imagen anterior">&#10094;</button>
-      <button type="button" class="carousel-nav-btn carousel-next" id="carousel-next" aria-label="Imagen siguiente">&#10095;</button>
-      <div class="carousel-dots" id="carousel-dots"></div>
+    <!-- Carrusel de Zonas Agrícolas y Slogans -->
+    <section class="carousel" aria-label="Zonas agrícolas del Valle del Mezquital">
+      <div id="carousel-slides" class="carousel-slides"></div>
+      <button type="button" id="prev-slide" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+      <button type="button" id="next-slide" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+      <div id="carousel-dots" class="carousel-dots"></div>
     </section>
 
-    <!-- Banner de estado universal -->
-    <section class="status-banner" aria-live="polite">
-      <span class="status-dot"></span>
-      <span id="status-text">Acceso público activo: sin inicio de sesión obligatorio, compatible con iOS, Android y escritorio.</span>
-    </section>
-
-    <!-- Buscador y filtros -->
-    <section class="card">
-      <div class="search-row">
-        <input
-          type="search"
-          id="search-input"
-          class="text-input"
-          placeholder="Buscar producto, productor o comunidad (ej. miel, maíz, queso, Ixmiquilpan, Progreso)..."
-          aria-label="Buscar productos"
-        />
-        <button type="button" id="btn-voice" class="btn btn-secondary" title="Búsqueda por voz">
-          🎤 Voz
-        </button>
+    <!-- Buscador, Voz y Filtros -->
+    <section class="panel">
+      <div class="search-bar">
+        <input type="search" id="search-input" class="input-ctrl" placeholder="Buscar producto, productor o comunidad (Ixmiquilpan, Progreso, Mixquiahuala, Actopan)..." />
+        <button type="button" id="voice-btn" class="btn btn-ghost">🎤 Voz</button>
       </div>
 
-      <div class="filter-pills" id="category-filters">
-        <button type="button" class="pill active" data-cat="todos">Todos</button>
-        <button type="button" class="pill" data-cat="alimentos">Alimentos y Campo</button>
-        <button type="button" class="pill" data-cat="artesanias">Artesanías</button>
-        <button type="button" class="pill" data-cat="servicios">Servicios Locales</button>
+      <div id="category-bar" class="category-bar">
+        <button type="button" class="chip active" data-cat="todos">Todos</button>
+        <button type="button" class="chip" data-cat="campo">Campo y Cosecha</button>
+        <button type="button" class="chip" data-cat="lacteos">Lácteos y Miel</button>
+        <button type="button" class="chip" data-cat="artesanias">Artesanías</button>
+        <button type="button" class="chip" data-cat="servicios">Servicios</button>
       </div>
     </section>
 
-    <!-- Catálogo dinámico -->
-    <section aria-labelledby="catalog-heading">
-      <div class="section-header">
-        <h2 id="catalog-heading">Catálogo Comunitario</h2>
-        <span id="results-count" class="badge-count">0 productos</span>
+    <!-- Catálogo -->
+    <section aria-labelledby="t-catalog">
+      <div class="section-head">
+        <h2 id="t-catalog">Catálogo Local</h2>
+        <span id="catalog-count" class="pill-badge">0 registros</span>
       </div>
-      <div id="catalog-grid" class="catalog-grid"></div>
+      <div id="catalog-grid" class="grid"></div>
     </section>
 
     <!-- Calculadora Trueque 2.0 -->
-    <section class="card" aria-labelledby="trueque-heading">
-      <div class="section-header">
-        <h2 id="trueque-heading">Calculadora Trueque 2.0</h2>
-        <span class="tag-info">Equivalencia Justa</span>
+    <section class="panel" aria-labelledby="t-trueque">
+      <div class="section-head">
+        <h2 id="t-trueque">Calculadora Trueque 2.0</h2>
+        <span class="pill-badge accent">Intercambio Directo</span>
       </div>
-      <p class="helper-text">Calcula equivalencias directas entre cosechas, alimentos y artesanías locales sin intermediarios.</p>
+      <p id="t-trueque-sub" class="muted">Calcula equivalencias justas entre productos de la región sin intermediarios.</p>
 
-      <div class="trueque-grid">
-        <div class="field-group">
-          <label for="offer-item">Producto que ofreces</label>
-          <select id="offer-item" class="control-select full-width"></select>
+      <div class="trueque-form">
+        <div>
+          <label for="trueque-offer">Ofreces</label>
+          <select id="trueque-offer" class="select-ctrl full"></select>
         </div>
-
-        <div class="field-group">
-          <label for="offer-qty">Cantidad que ofreces</label>
-          <input type="number" id="offer-qty" class="text-input" min="1" value="1" />
+        <div>
+          <label for="trueque-qty">Cantidad</label>
+          <input type="number" id="trueque-qty" class="input-ctrl full" min="0.5" step="0.5" value="1" />
         </div>
-
-        <div class="field-group">
-          <label for="request-item">Producto que deseas recibir</label>
-          <select id="request-item" class="control-select full-width"></select>
+        <div>
+          <label for="trueque-want">Buscas</label>
+          <select id="trueque-want" class="select-ctrl full"></select>
         </div>
       </div>
 
-      <div id="trueque-result" class="trueque-result" aria-live="polite">
-        Selecciona productos para calcular la equivalencia.
-      </div>
+      <div id="trueque-box" class="trueque-box"></div>
     </section>
   </main>
 
-  <!-- Modal de Ficha / Punto de Encuentro / QR -->
-  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modal-title">Detalle del Producto</h3>
-        <button type="button" id="btn-close-modal" class="btn-close" aria-label="Cerrar">✕</button>
+  <!-- Modal Ficha, QR y Tarjeta Imprimible -->
+  <div id="card-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-top">
+        <h3 id="modal-title">Ficha del Producto</h3>
+        <button type="button" id="close-modal" class="icon-btn" aria-label="Cerrar">✕</button>
       </div>
       <div id="modal-body"></div>
     </div>
   </div>
 
-  <footer class="app-footer">
-    <div class="container">
-      <p>MezquitalConecta · Del campo de nuestra tierra directo a tus manos</p>
-      <p class="footer-note">Proyecto Web Universal organizado en archivos · Listo para GitHub Pages y Base de Datos.</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MezquitalConecta · Valle del Mezquital, Hidalgo</span>
+      <span id="sync-status" class="muted">Modo local activo (listo para Firestore)</span>
     </div>
   </footer>
 
-  <script src="./js/data.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
